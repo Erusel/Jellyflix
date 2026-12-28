@@ -1,0 +1,27 @@
+{
+  "name": "jellyflix",
+  "version": "1.0.0",
+  "description": "Thème inspiré de Netflix pour le client web de Jellyfin",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/Erusel/Jellyflix",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Erusel/Jellyflix.git"
+  },
+  "keywords": [
+    "jellyfin",
+    "jellyfin-theme",
+    "css",
+    "theme"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "check": "node build.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

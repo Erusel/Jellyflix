@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Bibliothèques natives (films, séries, collections)
+   ========================================================================== */
+
+.libraryPage .itemsContainer.vertical-wrap {
+  padding: 0.5rem var(--nf-gutter) 3rem !important;
+}
+
+.libraryPage .card .cardText-first {
+  font-weight: 600;
+}
+
+/* Les autres affiches s'estompent légèrement au survol de la grille */
+.libraryPage .cardBox {
+  transition: opacity 0.2s;
+}
+
+.libraryPage .itemsContainer:hover .cardBox {
+  opacity: 0.85;
+}
+
+.libraryPage .itemsContainer:hover .cardBox:hover {
+  opacity: 1;
+}
+
+/* --- Sélecteur alphabétique --- */
+.alphaPicker .alphaPickerButton {
+  border-radius: var(--nf-radius);
+  color: #777;
+  transition: color 0.2s, background 0.2s;
+}
+
+.alphaPicker .alphaPickerButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.alphaPicker .alphaPickerButton-selected,
+.alphaPicker .alphaPickerButton.selected {
+  color: var(--nf-red) !important;
+  font-weight: 800;
+}
+
+/* --- Barre d'outils (tri, filtres, vue) --- */
+.libraryPage .paging .paper-icon-button-light,
+.libraryPage .btnSort,
+.libraryPage .btnFilter,
+.libraryPage .btnSelectView {
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.libraryPage .btnSort:hover,
+.libraryPage .btnFilter:hover,
+.libraryPage .btnSelectView:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* --- Taille des affiches : html[data-nf-density], réglé par le panneau ⚙ --- */
+@media (min-width: 900px) {
+  html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .portraitCard,
+  html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .squareCard {
+    width: 10% !important;
+  }
+
+  html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .backdropCard {
+    width: 16.66% !important;
+  }
+
+  html[data-nf-density="large"] .itemsContainer.vertical-wrap > .portraitCard,
+  html[data-nf-density="large"] .itemsContainer.vertical-wrap > .squareCard {
+    width: 20% !important;
+  }
+
+  html[data-nf-density="large"] .itemsContainer.vertical-wrap > .backdropCard {
+    width: 33.33% !important;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .libraryPage .itemsContainer:hover .cardBox {
+    opacity: 1;
+  }
+}

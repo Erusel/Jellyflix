@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Branding : logo texte (barre du haut, écran de chargement)
+   Le texte affiché vient de --nf-brand.
+   ========================================================================== */
+
+/* Titre de page dans la barre du haut */
+.pageTitleWithLogo,
+.pageTitle {
+  color: var(--nf-red) !important;
+  font-family: var(--nf-font-display) !important;
+  font-size: 2rem !important;
+  letter-spacing: 2px;
+}
+
+/* Le logo image de Jellyfin est remplacé par le texte */
+.pageTitleWithDefaultLogo,
+.pageTitleWithLogo {
+  display: inline-flex;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
+  background-image: none !important;
+}
+
+.pageTitleWithDefaultLogo::after {
+  content: var(--nf-brand);
+  color: var(--nf-red);
+  font-family: var(--nf-font-display);
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+/* Écran de chargement */
+.splashLogo {
+  background-image: none !important;
+}
+
+.splashLogo::after {
+  content: var(--nf-brand);
+  color: var(--nf-red);
+  font-family: var(--nf-font-display);
+  font-size: 5rem;
+  letter-spacing: 4px;
+}

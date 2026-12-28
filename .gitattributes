@@ -1,0 +1,2 @@
+# Fins de ligne LF partout, pour que dist/ soit identique sous Windows et en CI
+* text=auto eol=lf

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Formulaires : champs, listes déroulantes, cases à cocher, recherche
+   ========================================================================== */
+
+.emby-input,
+.emby-select,
+.emby-textarea {
+  border: none !important;
+  border-radius: var(--nf-radius) !important;
+  background: #333 !important;
+  color: #fff !important;
+}
+
+.emby-input:focus {
+  box-shadow: 0 0 0 2px var(--nf-red) !important;
+}
+
+.checkboxIcon-checked,
+.emby-checkbox:checked + span + .checkboxOutline {
+  background: var(--nf-red) !important;
+}
+
+/* Champ de la page Recherche */
+.searchFields .emby-input {
+  padding: 0.9rem 1.1rem !important;
+  font-size: 1.4rem !important;
+}

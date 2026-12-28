@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Notifications : cloche (.nf-bell), panneau (.nf-npanel), toast (#nf-ntoast)
+   Les styles de base viennent des scripts ; ici, les adaptations mobile
+   et tactile.
+   ========================================================================== */
+
+/* --- Petits écrans : le panneau prend la largeur de l'écran --- */
+@media (max-width: 600px) {
+  html .nf-npanel {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    right: 3vw;
+    left: 3vw;
+    width: auto;
+    max-height: 75vh;
+  }
+
+  html .nf-nimg {
+    width: 96px;
+  }
+
+  html #nf-ntoast {
+    right: 3vw;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 3vw;
+    width: auto;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .nf-bell:hover .material-icons {
+    transform: none !important;
+  }
+
+  html .nf-bell:hover {
+    color: #fff;
+  }
+
+  html .nf-nitem {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (pointer: coarse) {
+  html .nf-bell {
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

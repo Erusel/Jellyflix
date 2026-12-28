@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Connexion et choix du profil (« Qui regarde ? »)
+   ========================================================================== */
+
+.manualLoginForm,
+.loginPage .cardBox {
+  background: transparent;
+}
+
+/* --- Cartes de profil --- */
+.card.userCard .cardImageContainer,
+.userCard .cardScalable {
+  border-radius: var(--nf-radius) !important;
+}
+
+.card.userCard:hover {
+  transform: scale(1.08);
+}
+
+.card.userCard:hover .cardText {
+  color: #fff;
+}
+
+/* --- Écran « Qui regarde ? » (texte : --nf-profiles-title) --- */
+#loginPage {
+  background: var(--nf-bg) !important;
+  text-align: center;
+}
+
+#loginPage .visualLoginForm::before {
+  content: var(--nf-profiles-title);
+  display: block;
+  margin: 4vh 0 3vh;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+#loginPage #divUsers,
+#loginPage .itemsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+#loginPage .card.userCard {
+  width: 10vw;
+  min-width: 110px;
+  max-width: 180px;
+}
+
+#loginPage .card.userCard .cardScalable,
+#loginPage .card.userCard .cardImageContainer {
+  border: 3px solid transparent;
+  border-radius: 6px !important;
+  transition: border-color 0.2s;
+}
+
+#loginPage .card.userCard:hover .cardImageContainer {
+  border-color: #fff;
+}
+
+#loginPage .card.userCard .cardText {
+  margin-top: 0.6rem;
+  color: var(--nf-text-muted);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+#loginPage .card.userCard:hover .cardText {
+  color: #fff;
+}
+
+#loginPage .btnManual,
+#loginPage .btnForgotPassword {
+  color: var(--nf-text-muted) !important;
+}
+
+/* --- Connexion manuelle --- */
+#loginPage .manualLoginForm {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+}

@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Cartes (affiches) : survol, overlay, progression, badges
+   ========================================================================== */
+
+.card {
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.5, 0, 0.1, 1), z-index 0s 0.35s;
+}
+
+.card:hover {
+  z-index: 50;
+  transform: scale(1.03);
+  transition-delay: 0.15s;
+}
+
+.card:hover .cardScalable {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+}
+
+.cardBox {
+  margin: 0.4em !important;
+}
+
+.cardScalable,
+.cardImageContainer,
+.cardContent {
+  border-radius: var(--nf-radius) !important;
+  background-color: var(--nf-surface) !important;
+}
+
+.cardText {
+  color: var(--nf-text-dim);
+  font-size: 0.85rem;
+}
+
+.cardText-first {
+  color: var(--nf-text-soft);
+  font-weight: 500;
+}
+
+/* --- Overlay au survol : bouton lecture blanc, rouge au survol --- */
+.cardOverlayContainer {
+  border-radius: var(--nf-radius);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1)) !important;
+}
+
+.cardOverlayButton-br .cardOverlayFab-primary,
+.cardOverlayFab-primary {
+  background: #fff !important;
+  color: #000 !important;
+  border: none !important;
+}
+
+.cardOverlayFab-primary:hover {
+  background: var(--nf-red) !important;
+  color: #fff !important;
+}
+
+/* --- Barre de progression --- */
+.itemProgressBar {
+  height: 3px !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.itemProgressBarForeground {
+  background: var(--nf-red) !important;
+}
+
+/* --- Badges (non vus, nombre d'épisodes…) --- */
+.countIndicator,
+.playedIndicator,
+.unplayedIndicator {
+  background: var(--nf-red) !important;
+  color: #fff !important;
+}
+
+/* --- Tactile : pas d'agrandissement « collé » après un toucher --- */
+@media (hover: none) {
+  html .card:hover {
+    transform: none;
+  }
+
+  html .card:hover .cardScalable {
+    box-shadow: none;
+  }
+}

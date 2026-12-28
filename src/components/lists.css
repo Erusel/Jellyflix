@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Listes (épisodes, réglages…) et flèches des rangées horizontales
+   ========================================================================== */
+
+.listItem {
+  border-radius: var(--nf-radius);
+  transition: background 0.2s;
+}
+
+.listItem:hover {
+  background: var(--nf-surface-2) !important;
+}
+
+/* Flèches de défilement des rangées */
+.emby-scrollbuttons .paper-icon-button-light {
+  border-radius: 0 !important;
+  background: rgba(var(--nf-bg-rgb), 0.7) !important;
+  color: #fff !important;
+}
+
+.emby-scrollbuttons .paper-icon-button-light:hover {
+  background: rgba(var(--nf-bg-rgb), 0.95) !important;
+}

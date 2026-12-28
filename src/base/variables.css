@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Variables
+   Tout le thème s'appuie sur ces valeurs. Pour en changer sans toucher au
+   thème, redéclarez-les dans le CSS personnalisé de Jellyfin, sous l'@import
+   (voir README).
+   ========================================================================== */
+
+:root {
+  /* Accents */
+  --nf-red: #e50914;
+  --nf-red-hover: color-mix(in srgb, var(--nf-red) 82%, white);
+  --nf-green: #46d369; /* notes (vert « match ») */
+  --nf-link: #54b9c5; /* liens « Voir tout » */
+
+  /* Fonds */
+  --nf-bg: #141414;
+  --nf-bg-rgb: 20, 20, 20; /* --nf-bg en R, G, B, pour les fonds semi-transparents */
+  --nf-surface: #181818;
+  --nf-surface-2: #2f2f2f;
+  --nf-drawer-bg: #0b0b0b;
+  --nf-overlay: rgba(var(--nf-bg-rgb), 0.97); /* barres et menus une fois opaques */
+
+  /* Textes */
+  --nf-text: #ffffff;
+  --nf-text-soft: #e5e5e5;
+  --nf-text-dim: #b3b3b3;
+  --nf-text-muted: #808080;
+
+  /* Typographie */
+  --nf-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --nf-font-display: "Bebas Neue", Impact, sans-serif;
+
+  /* Textes affichés par le thème */
+  --nf-brand: "JELLYFLIX";
+  --nf-profiles-title: "Qui regarde ?";
+
+  /* Mise en page */
+  --nf-gutter: 3.3%; /* marge gauche/droite des pages et des rangées */
+  --nf-header-height: 68px;
+  --nf-radius: 4px;
+  --nf-logo-shift: 0.22em; /* alignement vertical du logo : plus grand = plus bas */
+
+  /* Ombres */
+  --nf-shadow-header: 0 2px 24px rgba(0, 0, 0, 0.65);
+  --nf-shadow-dialog: 0 20px 60px rgba(0, 0, 0, 0.8);
+}

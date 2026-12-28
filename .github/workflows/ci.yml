@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: dist/ à jour
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node build.mjs --check
+
+  purge-cdn:
+    name: Vider le cache jsDelivr
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge @main
+        run: |
+          for file in dist/jellyflix.min.css dist/jellyflix.css; do
+            echo "Purge de $file"
+            curl -sS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$file"
+            echo
+          done

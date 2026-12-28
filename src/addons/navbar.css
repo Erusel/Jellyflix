@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Barre de navigation Jellyflix (jellyflix-nav.js), mode d'affichage Legacy
+   Logo, liens, menu « Parcourir », recherche, sous-navigation (#nf-subnav).
+
+   Classes posées sur <body> par le script :
+     nf-browse   pages de navigation (accueil, bibliothèques)
+     nf-home     accueil
+     nf-library  page d'une bibliothèque
+     nf-video    lecteur vidéo ouvert
+   ========================================================================== */
+
+/* --- Ce que la barre Jellyflix remplace dans la barre native --- */
+body.nf-browse .skinHeader .pageTitle,
+body.nf-browse .skinHeader .pageTitleWithDefaultLogo {
+  display: none !important;
+}
+
+/* Sous-onglets natifs remplacés par #nf-subnav (et inutiles sur l'accueil) */
+body.nf-home .skinHeader .headerTabs,
+body.nf-browse .skinHeader .headerTabs {
+  display: none !important;
+}
+
+/* Recherche native remplacée par .nf-search, bouton Accueil par le logo */
+html:has(.nf-search) .headerSearchButton,
+html:has(#nf-nav) .skinHeader .headerHomeButton {
+  display: none !important;
+}
+
+body.nf-home .skinHeader .headerBackButton,
+body.nf-library .skinHeader .headerBackButton {
+  display: none !important;
+}
+
+.skinHeader .headerLeft > .headerBackButton {
+  order: 0;
+}
+
+.skinHeader .headerLeft > .mainDrawerButton {
+  order: 1;
+}
+
+.skinHeader .headerLeft > #nf-nav {
+  order: 2;
+}
+
+/* --- Logo --- */
+#nf-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nf-logo {
+  position: relative;
+  top: var(--nf-logo-shift);
+  display: inline-flex;
+  align-items: center;
+  color: var(--nf-red) !important;
+  font-family: var(--nf-font-display);
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-decoration: none !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.nf-logo:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+/* --- Liens --- */
+.nf-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.nf-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0;
+  color: var(--nf-text-soft) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.nf-link:hover {
+  color: var(--nf-text-dim) !important;
+}
+
+.nf-link.active {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.nf-link.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nf-red);
+}
+
+/* --- Menu « Parcourir » (remplace les liens sur petit écran) --- */
+.nf-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.4rem 0.2rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nf-menu-btn .material-icons {
+  font-size: 1.4rem;
+  transition: transform 0.25s;
+}
+
+.nf-menu-open > .nf-menu-btn .material-icons {
+  transform: rotate(180deg);
+}
+
+/* --- Recherche extensible --- */
+.nf-search {
+  display: flex;
+  align-items: center;
+  margin-right: 0.3rem;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.nf-search.open {
+  border-color: #fff;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.nf-search input {
+  width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: width 0.3s, opacity 0.3s, padding 0.3s;
+}
+
+.nf-search.open input {
+  width: 240px;
+  padding: 0.4rem 0.6rem;
+  opacity: 1;
+}
+
+.nf-search-btn {
+  display: flex;
+  padding: 0.3rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.nf-search-btn .material-icons {
+  font-size: 1.7rem;
+}
+
+/* --- Sous-navigation des bibliothèques --- */
+#nf-subnav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.1rem var(--nf-gutter) 0.7rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#nf-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.nfs-chip {
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #bbb;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nfs-chip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.nfs-chip.on {
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+
+.nfs-back {
+  background: var(--nf-red);
+  color: #fff;
+}
+
+/* --- Pas de barre Jellyflix dans le lecteur --- */
+body.nf-video .nf-logo,
+body.nf-video .nf-links,
+body.nf-video .nf-search {
+  display: none !important;
+}
+
+body.nf-video #nf-subnav {
+  display: none;
+}
+
+/* --- Écrans moyens : liens regroupés dans le menu « Parcourir » --- */
+@media (max-width: 1000px) {
+  .nf-links {
+    display: none;
+  }
+
+  .nf-search.open input {
+    width: 150px;
+  }
+
+  html .nf-menu-btn {
+    display: inline-flex;
+  }
+
+  html .nf-menu-open > .nf-links {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 60px);
+    left: 3%;
+    z-index: 1001;
+    min-width: 220px;
+    max-width: 94vw;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 0.4rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: var(--nf-overlay);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
+  }
+
+  html .nf-menu-open > .nf-links .nf-link {
+    display: block;
+    padding: 0.75rem 0.9rem;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  html .nf-menu-open > .nf-links .nf-link.active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  html .nf-menu-open > .nf-links .nf-link::after {
+    display: none !important;
+  }
+}
+
+/* --- Petits écrans : barre compacte, recherche sur toute la largeur --- */
+@media (max-width: 600px) {
+  html .nf-logo {
+    font-size: 1.7rem;
+  }
+
+  html #nf-nav {
+    gap: 0.8rem;
+  }
+
+  html .nf-search.open {
+    position: absolute;
+    top: 50%;
+    right: 3%;
+    left: 3%;
+    z-index: 20;
+    margin: 0;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.94);
+  }
+
+  html #nf-top .nf-search.open {
+    top: calc(50% + env(safe-area-inset-top, 0px) / 2);
+  }
+
+  html .nf-search.open input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 1rem;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .nf-logo:hover,
+  html .nfs-chip:hover:not(:active) {
+    transform: none !important;
+  }
+
+  html.nf-motion .nf-link:not(.active):hover::after {
+    transform: scaleX(0);
+  }
+
+  html .nf-link:hover {
+    color: var(--nf-text-soft) !important;
+  }
+
+  html .nf-link,
+  html .nfs-chip {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (pointer: coarse) {
+  html .nf-search-btn {
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html .nfs-chip {
+    padding: 0.5rem 1.1rem;
+  }
+}

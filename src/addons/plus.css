@@ -1,0 +1,85 @@
+/* ==========================================================================
+   jellyflix-plus.js : bouton « Surprends-moi », pastilles qualité,
+   panneau de réglages ⚙
+   ========================================================================== */
+
+/* --- Bouton « Surprends-moi » (#nf-rand) dans la barre du haut --- */
+#nf-rand {
+  margin-right: 0.1rem;
+}
+
+#nf-rand .material-icons {
+  font-size: 1.6rem;
+}
+
+#nf-rand:hover {
+  color: var(--nf-red) !important;
+}
+
+body.nf-video #nf-rand {
+  display: none !important;
+}
+
+/* --- Pastilles qualité (4K, HDR, 5.1…) sur la page de détails --- */
+.nf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.7rem 0;
+}
+
+.nf-chip {
+  padding: 0.18em 0.65em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--nf-radius);
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.nf-chip.hl {
+  border-color: var(--nf-red);
+  background: var(--nf-red);
+  color: #fff;
+}
+
+.nf-chip.dim {
+  background: transparent;
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* --- Panneau ⚙ et son bouton flottant : marges de sécurité --- */
+html #nf-fab {
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+html #nf-panel {
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  html #nf-rand {
+    display: none !important;
+  }
+
+  html #nf-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 70vh;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html #nf-fab:hover,
+  html .nfp-btn:hover:not(:active) {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Fiche en fenêtre (#nfm) : épisodes, titres similaires, « À propos »
+   Les styles de base viennent des scripts ; ici, les adaptations mobile
+   et tactile.
+   ========================================================================== */
+
+/* --- Téléphones : la fiche passe en plein écran --- */
+@media (max-width: 760px) {
+  html #nfm {
+    background: var(--nf-surface);
+  }
+
+  html .nfm-card {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html .nfm-x {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: calc(env(safe-area-inset-right, 0px) + 10px);
+    z-index: 100001;
+    width: 42px;
+    height: 42px;
+    background: rgba(24, 24, 24, 0.85);
+  }
+
+  html .nfm-logo {
+    max-width: 70%;
+    max-height: 80px;
+  }
+
+  html .nfm-btns {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  html .nfm-play {
+    flex: 1 1 100%;
+    order: -1;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+  }
+
+  html .nfm-sp {
+    display: none;
+  }
+
+  html .nfm-ic {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Épisodes */
+  html .nfm-eh {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  html .nfm-season {
+    max-width: 100%;
+  }
+
+  html .nfm-ep {
+    gap: 0.7rem;
+    padding: 0.8rem 0.4rem;
+  }
+
+  html .nfm-epn {
+    display: none;
+  }
+
+  html .nfm-epimg {
+    width: 120px;
+  }
+
+  html .nfm-epb p {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 2;
+  }
+
+  html .nfm-eph {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  html .nfm-about p {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 420px) {
+  html .nfm-simgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  html .nfm-scb p {
+    display: none;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .nfm-sc:hover,
+  html .nfm-x:hover,
+  html .nfm-play:hover:not(:active),
+  html .nfm-ic:hover:not(:active) {
+    transform: none !important;
+  }
+
+  /* Retour visuel au toucher */
+  html .nfm-ep:active,
+  html .nfm-sc:active {
+    opacity: 0.75;
+    transition: opacity 0.1s;
+  }
+
+  html .nfm-ep,
+  html .nfm-sc {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

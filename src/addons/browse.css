@@ -1,0 +1,546 @@
+/* ==========================================================================
+   Pages Films / Séries Jellyflix (#nf-lib, jellyflix-library.js)
+   En-tête à pastilles, rangées horizontales, grille d'affiches.
+   body.nf-lib-on : la page Jellyflix remplace la page native.
+   ========================================================================== */
+
+/* --- La page native est masquée quand la page Jellyflix est active --- */
+body.nf-lib-on .libraryPage:not(.homePage) {
+  padding-top: 0 !important;
+}
+
+body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
+  display: none !important;
+}
+
+#nf-lib {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 4rem;
+  color: #fff;
+}
+
+#nf-lib .nf-hero {
+  margin-top: 0;
+}
+
+/* --- En-tête : titre + pastilles --- */
+.nfl-head {
+  position: absolute;
+  top: 5.2rem;
+  right: var(--nf-gutter);
+  left: var(--nf-gutter);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.6rem;
+}
+
+#nf-lib.mode-grid .nfl-head {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  padding: 6rem var(--nf-gutter) 0;
+}
+
+.nfl-title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.nfl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nfl-chip {
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.nfl-chip:hover {
+  border-color: #fff;
+}
+
+.nfl-chip.on {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Menu des genres */
+.nfl-gmenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  grid-template-columns: repeat(3, minmax(140px, 1fr));
+  gap: 0.2rem 1.5rem;
+  max-height: 60vh;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: var(--nf-overlay);
+  box-shadow: var(--nf-shadow-dialog);
+}
+
+.nfl-gmenu.open {
+  display: grid;
+}
+
+.nfl-g {
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: var(--nf-radius);
+  background: none;
+  color: #ddd;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.nfl-g:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* --- Rangées --- */
+.nfl-rows {
+  position: relative;
+  z-index: 5;
+  padding-bottom: 2rem;
+}
+
+.nfl-row {
+  min-height: 190px;
+  margin: 0 0 0.6rem;
+}
+
+.nfl-rh {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0 var(--nf-gutter);
+}
+
+.nfl-rh h3 {
+  margin: 0.4rem 0 0.4rem;
+  color: var(--nf-text-soft);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* « Voir tout » : apparaît au survol de l'en-tête de rangée */
+.nfl-all {
+  color: var(--nf-link);
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nfl-rh:hover .nfl-all {
+  opacity: 1;
+}
+
+.nfl-rw {
+  position: relative;
+}
+
+.nfl-scroll {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.4rem var(--nf-gutter) 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--nf-gutter);
+  scrollbar-width: none;
+}
+
+.nfl-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Flèches de défilement */
+.nfl-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 1.2rem;
+  z-index: 6;
+  width: var(--nf-gutter);
+  min-width: 44px;
+  border: 0;
+  background: rgba(var(--nf-bg-rgb), 0.55);
+  color: #fff;
+  cursor: pointer;
+  font-size: 2.6rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nfl-rw:hover .nfl-arrow {
+  opacity: 1;
+}
+
+.nfl-arrow:hover {
+  background: rgba(var(--nf-bg-rgb), 0.85);
+}
+
+.nfl-arrow.l {
+  left: 0;
+}
+
+.nfl-arrow.r {
+  right: 0;
+}
+
+/* --- Cartes paysage --- */
+.nf-card {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: var(--nf-radius);
+  cursor: pointer;
+}
+
+.nfl-land {
+  width: clamp(200px, 17vw, 290px);
+  aspect-ratio: 16 / 9;
+  background: #222;
+  scroll-snap-align: start;
+}
+
+.nfl-land img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Légende en bas de la carte */
+.nfl-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1.8rem 0.7rem 0.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+  pointer-events: none;
+}
+
+.nfl-cap b {
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nfl-cap span {
+  overflow: hidden;
+  color: #bbb;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Logo du film / de la série à la place du titre */
+.nfl-cap.has-logo {
+  padding: 2.8rem 0.8rem 0.7rem;
+}
+
+.nfl-land .nfl-cap img.nfl-clogo {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: auto;
+  max-width: 65%;
+  max-height: 56px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+
+.nfl-land .nfl-cap img.nfl-clogo + .nfl-ctitle + span {
+  margin-top: 0.3rem;
+}
+
+/* Progression */
+.nfl-prog {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.nfl-prog i {
+  display: block;
+  height: 100%;
+  background: var(--nf-red);
+}
+
+/* Carte sans image */
+.nfl-noimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem;
+  background: #2a2a2a;
+  color: #aaa;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* --- Grille d'affiches --- */
+.nfl-gridwrap {
+  padding: 1.2rem var(--nf-gutter) 2rem;
+}
+
+.nfl-gtools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.nfl-gtitle {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.nfl-gctl {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nfl-filter,
+.nfl-sort {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #444;
+  border-radius: var(--nf-radius);
+  background: #262626;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.nfl-filter:focus,
+.nfl-sort:focus {
+  outline: 0;
+  border-color: #fff;
+}
+
+/* Largeur des affiches : --nfl-pw, selon html[data-nf-density] */
+.nfl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--nfl-pw, 170px), 1fr));
+  gap: 1.6rem 0.7rem;
+}
+
+html[data-nf-density="compact"] .nfl-grid {
+  --nfl-pw: 130px;
+}
+
+html[data-nf-density="large"] .nfl-grid {
+  --nfl-pw: 230px;
+}
+
+.nfl-poster {
+  overflow: visible;
+  border-radius: 6px;
+}
+
+.nfl-pimg {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #222;
+}
+
+.nfl-pimg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nfl-ptitle {
+  margin-top: 0.45rem;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nfl-psub {
+  color: #999;
+  font-size: 0.75rem;
+}
+
+.nfl-empty {
+  grid-column: 1 / -1;
+  padding: 3rem 0;
+  color: #999;
+  text-align: center;
+}
+
+.nfl-sentinel {
+  height: 1px;
+}
+
+/* --- Tablettes et téléphones --- */
+@media (max-width: 800px) {
+  .nfl-head {
+    top: 4.2rem;
+  }
+
+  .nfl-title {
+    font-size: 1.6rem;
+  }
+
+  .nfl-gmenu {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  html .nfl-head {
+    gap: 0.6rem;
+  }
+
+  /* Pastilles sur une ligne, défilement horizontal */
+  html .nfl-chips {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html .nfl-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  html .nfl-chip {
+    flex: 0 0 auto;
+  }
+
+  html .nfl-gmenu {
+    position: fixed;
+    top: auto;
+    right: 3vw;
+    left: 3vw;
+    max-height: 60vh;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  html .nfl-land {
+    width: 46vw;
+    min-width: 150px;
+  }
+
+  html .nfl-rh h3 {
+    font-size: 1.1rem;
+  }
+
+  html .nfl-row {
+    min-height: 0;
+  }
+
+  html .nfl-gtools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  html .nfl-gctl {
+    flex-wrap: wrap;
+  }
+
+  html .nfl-filter {
+    flex: 1;
+    min-width: 0;
+  }
+
+  html .nfl-grid {
+    --nfl-pw: 105px;
+    gap: 1rem 0.5rem;
+  }
+
+  html .nfl-land .nfl-cap img.nfl-clogo {
+    max-width: 70%;
+    max-height: 40px;
+  }
+
+  html .nfl-cap.has-logo {
+    padding: 2rem 0.6rem 0.5rem;
+  }
+}
+
+/* --- Tactile : tout reste accessible sans survol --- */
+@media (hover: none) {
+  html .nfl-all {
+    opacity: 1;
+  }
+
+  /* On fait défiler au doigt */
+  html .nfl-arrow {
+    display: none !important;
+  }
+
+  html .nfl-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  html .nfl-chip:hover:not(:active) {
+    transform: none !important;
+  }
+
+  /* Retour visuel au toucher */
+  html .nf-card:active,
+  html .nfl-poster:active {
+    opacity: 0.75;
+    transition: opacity 0.1s;
+  }
+
+  html .nf-card,
+  html .nfl-poster,
+  html .nfl-chip {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (pointer: coarse) {
+  html .nfl-chip {
+    padding: 0.5rem 1.1rem;
+  }
+
+  html .nfl-g {
+    padding: 0.7rem 0.6rem;
+  }
+}

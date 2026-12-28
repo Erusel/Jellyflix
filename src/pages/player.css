@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Lecteur vidéo
+   ========================================================================== */
+
+/* --- La page du lecteur doit rester transparente ---
+   Sinon le fond du thème recouvre la vidéo (son OK, image grise).
+   body.nf-video est posé par les scripts ; :has() prend le relais sans eux. */
+#videoOsdPage,
+#videoOsdPage.page,
+.videoOsdPage,
+body.nf-video .page,
+body.nf-video .libraryPage,
+body:has(#videoOsdPage:not(.hide)) .page,
+body:has(#videoOsdPage:not(.hide)) .libraryPage {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body.nf-video,
+body:has(#videoOsdPage:not(.hide)) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html:has(body.nf-video),
+html:has(#videoOsdPage:not(.hide)) {
+  background-color: #000 !important;
+}
+
+body.nf-video .backgroundContainer,
+body.nf-video .backdropContainer,
+body:has(#videoOsdPage:not(.hide)) .backgroundContainer,
+body:has(#videoOsdPage:not(.hide)) .backdropContainer {
+  display: none !important;
+}
+
+body.nf-video .page:not(.hide),
+body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
+  animation: none !important;
+}
+
+/* --- Bandeaux haut et bas --- */
+.osdHeader,
+.skinHeader.osdHeader {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0)) !important;
+}
+
+.videoOsdBottom {
+  padding-bottom: 1.2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+.osdTitle,
+.osdHeader .pageTitle {
+  color: #fff !important;
+  font-family: var(--nf-font) !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.osdMediaInfo,
+.osdSecondaryMediaInfo {
+  color: var(--nf-text-dim) !important;
+}
+
+/* --- Barres de progression et de volume : rouge --- */
+.osdControls .sliderBubble,
+.mdl-slider-background-lower {
+  background: var(--nf-red) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--nf-red) !important;
+}
+
+.osdPositionSlider .mdl-slider-background-lower,
+.videoOsdBottom .mdl-slider-background-lower,
+.videoOsdBottom .sliderBubble {
+  background: var(--nf-red) !important;
+}
+
+.videoOsdBottom .mdl-slider-background-upper {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* La barre s'épaissit au survol */
+.videoOsdBottom .mdl-slider-background-flex {
+  height: 5px !important;
+  border-radius: 3px;
+  transition: height 0.15s;
+}
+
+.videoOsdBottom .sliderContainer:hover .mdl-slider-background-flex {
+  height: 8px !important;
+}
+
+/* Curseur */
+.osdPositionSlider::-webkit-slider-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  background: var(--nf-red) !important;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35);
+}
+
+.osdPositionSlider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: var(--nf-red) !important;
+}
+
+/* --- Boutons --- */
+.videoOsdBottom .paper-icon-button-light {
+  border-radius: 50%;
+  transition: transform 0.15s, color 0.2s, background 0.2s;
+}
+
+.videoOsdBottom .paper-icon-button-light:hover {
+  transform: scale(1.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+}
+
+.videoOsdBottom .btnPause .material-icons,
+.videoOsdBottom .btnPlay .material-icons {
+  font-size: 2.6rem;
+}
+
+.osdPositionText,
+.osdDurationText,
+.osdTimeText {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Sous-titres : plus lisibles, taille réglable (--nf-sub, panneau du lecteur) --- */
+.videoSubtitlesInner {
+  zoom: var(--nf-sub, 1);
+  text-shadow: 0 0 6px #000, 0 2px 4px #000, 1px 1px 2px #000;
+}
+
+video::cue {
+  font-size: calc(var(--nf-sub, 1) * 100%);
+  text-shadow: 0 0 4px #000;
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .videoOsdBottom .paper-icon-button-light:hover:not(:active) {
+    transform: none !important;
+  }
+}

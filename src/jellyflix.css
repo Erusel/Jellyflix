@@ -1,0 +1,41 @@
+/*
+ * Jellyflix : point d'entrée des sources.
+ *
+ * Dans Jellyfin, importez plutôt dist/jellyflix.min.css (un seul fichier,
+ * généré par `npm run build`). Ce fichier marche aussi tel quel, mais charge
+ * chaque module séparément.
+ *
+ * L'ordre des imports compte : du plus général au plus spécifique.
+ */
+
+/* Polices (doit rester en premier) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap");
+
+/* 1. Fondations */
+@import "base/variables.css";
+@import "base/global.css";
+
+/* 2. Éléments natifs de Jellyfin */
+@import "components/header.css";
+@import "components/branding.css";
+@import "components/drawer.css";
+@import "components/cards.css";
+@import "components/buttons.css";
+@import "components/forms.css";
+@import "components/lists.css";
+@import "components/dialogs.css";
+
+/* 3. Pages */
+@import "pages/login.css";
+@import "pages/details.css";
+@import "pages/library.css";
+@import "pages/player.css";
+
+/* 4. Éléments créés par les scripts Jellyflix (sans les scripts, ces règles ne s'appliquent à rien) */
+@import "addons/navbar.css";
+@import "addons/browse.css";
+@import "addons/modern.css";
+@import "addons/plus.css";
+@import "addons/home.css";
+@import "addons/modal.css";
+@import "addons/notifications.css";

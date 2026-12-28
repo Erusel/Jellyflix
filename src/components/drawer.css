@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Menu latéral
+   ========================================================================== */
+
+.mainDrawer {
+  background: var(--nf-drawer-bg) !important;
+  border-right: 1px solid #222;
+}
+
+.navMenuOption:hover {
+  background: var(--nf-surface-2) !important;
+}
+
+.navMenuOption-selected {
+  background: transparent !important;
+  color: var(--nf-red) !important;
+  border-left: 4px solid var(--nf-red);
+}

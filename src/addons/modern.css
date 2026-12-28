@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Mode d'affichage « Modern » (barre React / MUI de Jellyfin)
+   Pris en charge au mieux : le thème est pensé pour le mode « Legacy »
+   (Réglages → Affichage → Mode d'affichage → Desktop (Legacy)).
+
+   Classes posées sur <html> par les scripts :
+     nf-modern      le mode Modern est détecté
+     nf-modern-nav  la barre Jellyflix remplace la barre MUI
+     nf-native-bar  l'utilisateur garde la barre native
+   Sur <body> : nf-mhome-on quand l'accueil Jellyflix (#nf-mroot) est affiché.
+   ========================================================================== */
+
+html.nf-modern #nf-subnav,
+html.nf-modern #nf-rand {
+  display: none !important;
+}
+
+/* --- Accueil Jellyflix en surcouche (jellyflix-library.js) --- */
+#nf-mroot {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nf-bg, #141414);
+  color: #fff;
+}
+
+#nf-mhome {
+  min-height: 100%;
+  padding-bottom: 4rem;
+}
+
+#nf-mhome .nf-hero {
+  margin-top: 0;
+}
+
+html.nf-modern body.nf-mhome-on .MuiAppBar-root {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0)) !important;
+  box-shadow: none !important;
+  transition: background 0.4s ease;
+}
+
+html.nf-modern body.nf-mhome-on.nf-scrolled .MuiAppBar-root {
+  background: var(--nf-overlay) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--nf-shadow-header) !important;
+}
+
+/* --- Barre Jellyflix (jellyflix-nav.js) à la place de la barre MUI ---
+   Réglage « Barre Jellyflix (mode Modern) » dans le panneau ⚙ ou le menu du compte. */
+html.nf-modern-nav:not(.nf-native-bar) .MuiAppBar-root,
+html.nf-modern-nav:not(.nf-native-bar) .MuiDrawer-docked {
+  display: none !important;
+}
+
+#nf-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--nf-header-height);
+  padding: 0 var(--nf-gutter);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0));
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.nf-scrolled #nf-top {
+  background: var(--nf-overlay);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--nf-shadow-header);
+}
+
+html:not(.nf-modern) #nf-top,
+html.nf-native-bar #nf-top {
+  display: none !important;
+}
+
+#nf-top .nf-logo {
+  top: var(--nf-logo-shift);
+  margin: 0;
+}
+
+.nf-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+/* Bouton « Surprends-moi » */
+.nf-dice {
+  display: flex;
+  padding: 0.3rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.nf-dice:hover {
+  color: var(--nf-red);
+}
+
+.nf-dice .material-icons {
+  font-size: 1.6rem;
+}
+
+/* --- Avatar et menu du compte --- */
+.nf-user {
+  position: relative;
+  margin-left: 0.3rem;
+}
+
+.nf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nf-red) center / cover no-repeat;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.nf-umenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  display: none;
+  min-width: 230px;
+  padding: 0.5rem;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: var(--nf-overlay);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
+}
+
+.nf-user.open .nf-umenu {
+  display: block;
+}
+
+.nf-um-name {
+  margin-bottom: 0.3rem;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid #2a2a2a;
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.nf-um-item {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #eee;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.nf-um-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Bouton flottant « Retour » --- */
+#nf-back {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9998;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nf-red);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Marges de sécurité (encoche, barre de gestes) */
+html #nf-back {
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: calc(18px + env(safe-area-inset-left, 0px));
+}
+
+/* --- Écrans moyens --- */
+@media (max-width: 1000px) {
+  #nf-top .nf-links {
+    display: none;
+  }
+
+  #nf-top {
+    gap: 1rem;
+  }
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  html #nf-top {
+    gap: 0.6rem;
+    height: calc(56px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 4% 0;
+  }
+
+  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  html #nf-rand-top {
+    display: none !important;
+  }
+
+  html .nf-top-right {
+    gap: 0.1rem;
+  }
+
+  html .nf-umenu {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    right: 3vw;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .nf-dice:hover .material-icons,
+  html .nf-avatar:hover:not(:active) {
+    transform: none !important;
+  }
+
+  html .nf-avatar:hover {
+    box-shadow: none;
+  }
+
+  html .nf-dice:hover {
+    color: #fff;
+  }
+}
+
+@media (pointer: coarse) {
+  html .nf-dice {
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html .nf-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  html .nf-um-item {
+    padding: 0.8rem 0.8rem;
+  }
+}

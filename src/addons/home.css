@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Accueil Jellyflix : bandeau (.nf-hero) et Top 10
+   Les styles de base viennent des scripts ; ici, les adaptations mobile
+   et tactile.
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  /* --- Bandeau --- */
+  html .nf-hero {
+    height: 70vh;
+    min-height: 380px;
+  }
+
+  html .nf-content {
+    right: 5%;
+    bottom: 12%;
+    left: 5%;
+    max-width: none;
+  }
+
+  html .nf-logo:is(img),
+  html .nf-content .nf-logo {
+    max-width: 70%;
+    max-height: 90px;
+  }
+
+  html .nf-title {
+    font-size: 1.8rem;
+  }
+
+  html .nf-meta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  html .nf-overview {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    -webkit-line-clamp: 2;
+  }
+
+  html .nf-buttons {
+    gap: 0.6rem;
+  }
+
+  html .nf-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+  }
+
+  html .nf-vol {
+    top: calc(env(safe-area-inset-top, 0px) + 72px);
+    right: 5%;
+    bottom: auto;
+    width: 38px;
+    height: 38px;
+  }
+
+  /* --- Top 10 --- */
+  html .nf-t10-item {
+    height: 150px;
+  }
+
+  html .nf-t10-poster {
+    width: 100px;
+    height: 150px;
+  }
+
+  html .nf-t10-num {
+    margin-right: -0.9rem;
+    font-size: 9rem;
+    -webkit-text-stroke-width: 3px;
+  }
+
+  html .nf-top10 h2 {
+    font-size: 1.1rem;
+  }
+}
+
+/* --- Tactile --- */
+@media (hover: none) {
+  html .nf-t10-item:hover .nf-t10-poster,
+  html .nf-btn:hover:not(:active),
+  html .nf-circ:hover:not(:active),
+  html .nf-vol:hover:not(:active) {
+    transform: none !important;
+  }
+
+  html .nf-t10-item:active {
+    opacity: 0.75;
+    transition: opacity 0.1s;
+  }
+
+  html .nf-t10-item {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

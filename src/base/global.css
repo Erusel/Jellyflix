@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Global : fond, typographie, sélection, focus, apparition des pages,
+   barres de défilement
+   ========================================================================== */
+
+html,
+body,
+.backgroundContainer,
+.libraryPage,
+.page {
+  background-color: var(--nf-bg) !important;
+  color: var(--nf-text);
+  font-family: var(--nf-font) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.sectionTitle,
+.listItemBodyText,
+.cardText {
+  font-family: var(--nf-font) !important;
+}
+
+/* Titres des rangées */
+.sectionTitle,
+.sectionTitle-cards,
+.homeSectionTitle {
+  margin-bottom: 0.6em !important;
+  color: var(--nf-text-soft) !important;
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+}
+
+::selection {
+  background: var(--nf-red);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+.emby-button:focus-visible,
+.card:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px;
+}
+
+/* --- Apparition douce des pages (opacité seule : ne casse pas les éléments fixes) --- */
+@keyframes nfFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.page:not(.hide) {
+  animation: nfFade 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page:not(.hide) {
+    animation: none;
+  }
+}
+
+/* --- Barres de défilement --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nf-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nf-red);
+}
+
+/* Firefox, qui ignore ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #444 var(--nf-bg);
+    scrollbar-width: thin;
+  }
+}
+
+/* --- Tactile : pas de surbrillance au toucher --- */
+@media (hover: none) {
+  html button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Fenêtres, menus contextuels
+   ========================================================================== */
+
+.dialog,
+.actionSheet,
+.formDialog {
+  border-radius: 12px !important;
+  background: var(--nf-surface) !important;
+  color: #fff !important;
+  box-shadow: var(--nf-shadow-dialog) !important;
+}
+
+.actionSheetMenuItem:hover,
+.listItem-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dialogBackdrop {
+  backdrop-filter: blur(4px);
+}

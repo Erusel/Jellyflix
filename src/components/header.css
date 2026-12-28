@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Barre du haut native (.skinHeader)
+   Transparente en haut de page, opaque une fois la page défilée
+   (body.nf-scrolled, posé par les scripts Jellyflix).
+   ========================================================================== */
+
+.skinHeader,
+.skinHeader.semiTransparent {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.skinHeader {
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.nf-scrolled .skinHeader,
+body.nf-scrolled .skinHeader.semiTransparent {
+  background: var(--nf-overlay) !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: var(--nf-shadow-header) !important;
+}
+
+/* --- Disposition --- */
+.skinHeader .headerTop {
+  min-height: var(--nf-header-height);
+  padding: 0.55rem var(--nf-gutter) !important;
+  align-items: center;
+}
+
+.skinHeader .headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.skinHeader .headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* --- Boutons et onglets --- */
+.headerTabs .emby-tab-button,
+.headerButton {
+  color: var(--nf-text-dim) !important;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.headerTabs .emby-tab-button:hover,
+.emby-tab-button-active,
+.headerButton:hover {
+  color: #fff !important;
+}
+
+.emby-tab-button-active {
+  border-bottom: 3px solid var(--nf-red) !important;
+}
+
+/* Avatar carré façon Netflix */
+.skinHeader .headerUserButton {
+  width: 34px !important;
+  height: 34px !important;
+  margin-left: 0.3rem;
+  overflow: hidden;
+  border-radius: 6px !important;
+  background-size: cover !important;
+}
+
+/* --- Sous-onglets des bibliothèques : pastilles --- */
+.headerTabs {
+  justify-content: flex-start;
+  padding: 0 var(--nf-gutter);
+}
+
+.headerTabs .emby-tab-button {
+  margin-right: 0.3rem;
+  padding: 0.45rem 1rem !important;
+  border-radius: 999px;
+}
+
+.headerTabs .emby-tab-button-active {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 0 !important;
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  html .skinHeader .headerTop {
+    position: relative;
+    min-height: 56px;
+    padding: 0.4rem 3% !important;
+  }
+
+  html .skinHeader .headerRight {
+    gap: 0.1rem;
+  }
+}
