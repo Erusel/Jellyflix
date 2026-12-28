@@ -4,9 +4,9 @@
 
 .emby-button.raised,
 .button-submit {
-  border-radius: var(--nf-radius) !important;
+  border-radius: var(--nf-radius);
   font-weight: 600;
-  text-transform: none !important;
+  text-transform: none;
   transition: background 0.2s;
 }
 
@@ -14,23 +14,23 @@
 .button-submit,
 .btnPlay,
 .raised.button-submit {
-  background: #fff !important;
+  background: #fff;
   color: #000 !important;
 }
 
 .btnPlay:hover,
 .button-submit:hover {
-  background: rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.75);
 }
 
 /* Boutons secondaires façon « Plus d'infos » : gris translucide */
 .detailButton:not(.btnPlay),
 .raised:not(.button-submit):not(.btnPlay) {
-  background: rgba(109, 109, 110, 0.7) !important;
-  color: #fff !important;
+  background: rgba(109, 109, 110, 0.7);
+  color: #fff;
 }
 
 .detailButton:not(.btnPlay):hover,
 .raised:not(.button-submit):not(.btnPlay):hover {
-  background: rgba(109, 109, 110, 0.45) !important;
+  background: rgba(109, 109, 110, 0.45);
 }

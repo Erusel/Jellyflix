@@ -10,7 +10,7 @@ body,
 .page {
   background-color: var(--nf-bg) !important;
   color: var(--nf-text);
-  font-family: var(--nf-font) !important;
+  font-family: var(--nf-font);
 }
 
 h1,
@@ -20,17 +20,16 @@ h4,
 .sectionTitle,
 .listItemBodyText,
 .cardText {
-  font-family: var(--nf-font) !important;
+  font-family: var(--nf-font);
 }
 
 /* Titres des rangées */
 .sectionTitle,
-.sectionTitle-cards,
-.homeSectionTitle {
+.sectionTitle-cards {
   margin-bottom: 0.6em !important;
-  color: var(--nf-text-soft) !important;
-  font-size: 1.4rem !important;
-  font-weight: 600 !important;
+  color: var(--nf-text-soft);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 ::selection {
@@ -78,7 +77,7 @@ button:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #444;
+  background: var(--nf-border-strong);
   border-radius: 4px;
 }
 
@@ -89,7 +88,7 @@ button:focus-visible,
 /* Firefox, qui ignore ::-webkit-scrollbar */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: #444 var(--nf-bg);
+    scrollbar-color: var(--nf-border-strong) var(--nf-bg);
     scrollbar-width: thin;
   }
 }

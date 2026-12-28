@@ -1,4 +1,4 @@
-/*! Jellyflix v1.0.0 | MIT | https://github.com/Erusel/Jellyflix
+/*! Jellyflix v1.1.0 | MIT | https://github.com/Erusel/Jellyflix
     Fichier généré par build.mjs : modifiez src/, pas ce fichier. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap");
@@ -38,12 +38,19 @@
   --nf-surface-2: #2f2f2f;
   --nf-drawer-bg: #0b0b0b;
   --nf-overlay: rgba(var(--nf-bg-rgb), 0.97); /* barres et menus une fois opaques */
+  --nf-input-bg: #333; /* champs de saisie */
+  --nf-placeholder: #222; /* fond d'une image pas encore chargée */
+
+  /* Bordures */
+  --nf-border: #333; /* menus et panneaux */
+  --nf-border-subtle: #222; /* séparateurs discrets */
+  --nf-border-strong: #444; /* contours de champs, curseur des barres de défilement */
 
   /* Textes */
   --nf-text: #ffffff;
-  --nf-text-soft: #e5e5e5;
-  --nf-text-dim: #b3b3b3;
-  --nf-text-muted: #808080;
+  --nf-text-soft: #e5e5e5; /* textes secondaires clairs */
+  --nf-text-dim: #b3b3b3; /* infos, légendes */
+  --nf-text-muted: #808080; /* textes discrets */
 
   /* Typographie */
   --nf-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -77,7 +84,7 @@ body,
 .page {
   background-color: var(--nf-bg) !important;
   color: var(--nf-text);
-  font-family: var(--nf-font) !important;
+  font-family: var(--nf-font);
 }
 
 h1,
@@ -87,17 +94,16 @@ h4,
 .sectionTitle,
 .listItemBodyText,
 .cardText {
-  font-family: var(--nf-font) !important;
+  font-family: var(--nf-font);
 }
 
 /* Titres des rangées */
 .sectionTitle,
-.sectionTitle-cards,
-.homeSectionTitle {
+.sectionTitle-cards {
   margin-bottom: 0.6em !important;
-  color: var(--nf-text-soft) !important;
-  font-size: 1.4rem !important;
-  font-weight: 600 !important;
+  color: var(--nf-text-soft);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 ::selection {
@@ -145,7 +151,7 @@ button:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #444;
+  background: var(--nf-border-strong);
   border-radius: 4px;
 }
 
@@ -156,7 +162,7 @@ button:focus-visible,
 /* Firefox, qui ignore ::-webkit-scrollbar */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: #444 var(--nf-bg);
+    scrollbar-color: var(--nf-border-strong) var(--nf-bg);
     scrollbar-width: thin;
   }
 }
@@ -178,10 +184,10 @@ button:focus-visible,
 
 .skinHeader,
 .skinHeader.semiTransparent {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0)) !important;
-  border: none !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0));
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .skinHeader {
@@ -198,7 +204,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
 /* --- Disposition --- */
 .skinHeader .headerTop {
   min-height: var(--nf-header-height);
-  padding: 0.55rem var(--nf-gutter) !important;
+  padding: 0.55rem var(--nf-gutter);
   align-items: center;
 }
 
@@ -217,7 +223,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
 /* --- Boutons et onglets --- */
 .headerTabs .emby-tab-button,
 .headerButton {
-  color: var(--nf-text-dim) !important;
+  color: var(--nf-text-dim);
   font-weight: 500;
   transition: color 0.3s;
 }
@@ -225,21 +231,21 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .headerTabs .emby-tab-button:hover,
 .emby-tab-button-active,
 .headerButton:hover {
-  color: #fff !important;
+  color: #fff;
 }
 
 .emby-tab-button-active {
-  border-bottom: 3px solid var(--nf-red) !important;
+  border-bottom: 3px solid var(--nf-red);
 }
 
 /* Avatar carré façon Netflix */
 .skinHeader .headerUserButton {
-  width: 34px !important;
-  height: 34px !important;
+  width: 34px;
+  height: 34px;
   margin-left: 0.3rem;
   overflow: hidden;
-  border-radius: 6px !important;
-  background-size: cover !important;
+  border-radius: 6px;
+  background-size: cover;
 }
 
 /* --- Sous-onglets des bibliothèques : pastilles --- */
@@ -250,14 +256,14 @@ body.nf-scrolled .skinHeader.semiTransparent {
 
 .headerTabs .emby-tab-button {
   margin-right: 0.3rem;
-  padding: 0.45rem 1rem !important;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
 }
 
 .headerTabs .emby-tab-button-active {
-  color: #fff !important;
+  color: #fff;
   background: rgba(255, 255, 255, 0.12);
-  border-bottom: 0 !important;
+  border-bottom: 0;
 }
 
 /* --- Petits écrans --- */
@@ -265,7 +271,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
   html .skinHeader .headerTop {
     position: relative;
     min-height: 56px;
-    padding: 0.4rem 3% !important;
+    padding: 0.4rem 3%;
   }
 
   html .skinHeader .headerRight {
@@ -282,9 +288,9 @@ body.nf-scrolled .skinHeader.semiTransparent {
 /* Titre de page dans la barre du haut */
 .pageTitleWithLogo,
 .pageTitle {
-  color: var(--nf-red) !important;
-  font-family: var(--nf-font-display) !important;
-  font-size: 2rem !important;
+  color: var(--nf-red);
+  font-family: var(--nf-font-display);
+  font-size: 2rem;
   letter-spacing: 2px;
 }
 
@@ -293,9 +299,9 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .pageTitleWithLogo {
   display: inline-flex;
   align-items: center;
-  width: auto !important;
-  height: auto !important;
-  background-image: none !important;
+  width: auto;
+  height: auto;
+  background-image: none;
 }
 
 .pageTitleWithDefaultLogo::after {
@@ -325,8 +331,8 @@ body.nf-scrolled .skinHeader.semiTransparent {
    ========================================================================== */
 
 .mainDrawer {
-  background: var(--nf-drawer-bg) !important;
-  border-right: 1px solid #222;
+  background: var(--nf-drawer-bg);
+  border-right: 1px solid var(--nf-border-subtle);
 }
 
 .navMenuOption:hover {
@@ -335,7 +341,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
 
 .navMenuOption-selected {
   background: transparent !important;
-  color: var(--nf-red) !important;
+  color: var(--nf-red);
   border-left: 4px solid var(--nf-red);
 }
 
@@ -366,7 +372,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .cardScalable,
 .cardImageContainer,
 .cardContent {
-  border-radius: var(--nf-radius) !important;
+  border-radius: var(--nf-radius);
   background-color: var(--nf-surface) !important;
 }
 
@@ -383,7 +389,7 @@ body.nf-scrolled .skinHeader.semiTransparent {
 /* --- Overlay au survol : bouton lecture blanc, rouge au survol --- */
 .cardOverlayContainer {
   border-radius: var(--nf-radius);
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1)) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1));
 }
 
 .cardOverlayButton-br .cardOverlayFab-primary,
@@ -400,21 +406,20 @@ body.nf-scrolled .skinHeader.semiTransparent {
 
 /* --- Barre de progression --- */
 .itemProgressBar {
-  height: 3px !important;
-  border-radius: 0 !important;
-  background: rgba(255, 255, 255, 0.25) !important;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .itemProgressBarForeground {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 /* --- Badges (non vus, nombre d'épisodes…) --- */
 .countIndicator,
-.playedIndicator,
-.unplayedIndicator {
-  background: var(--nf-red) !important;
-  color: #fff !important;
+.playedIndicator {
+  background: var(--nf-red);
+  color: #fff;
 }
 
 /* --- Tactile : pas d'agrandissement « collé » après un toucher --- */
@@ -435,9 +440,9 @@ body.nf-scrolled .skinHeader.semiTransparent {
 
 .emby-button.raised,
 .button-submit {
-  border-radius: var(--nf-radius) !important;
+  border-radius: var(--nf-radius);
   font-weight: 600;
-  text-transform: none !important;
+  text-transform: none;
   transition: background 0.2s;
 }
 
@@ -445,25 +450,25 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .button-submit,
 .btnPlay,
 .raised.button-submit {
-  background: #fff !important;
+  background: #fff;
   color: #000 !important;
 }
 
 .btnPlay:hover,
 .button-submit:hover {
-  background: rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.75);
 }
 
 /* Boutons secondaires façon « Plus d'infos » : gris translucide */
 .detailButton:not(.btnPlay),
 .raised:not(.button-submit):not(.btnPlay) {
-  background: rgba(109, 109, 110, 0.7) !important;
-  color: #fff !important;
+  background: rgba(109, 109, 110, 0.7);
+  color: #fff;
 }
 
 .detailButton:not(.btnPlay):hover,
 .raised:not(.button-submit):not(.btnPlay):hover {
-  background: rgba(109, 109, 110, 0.45) !important;
+  background: rgba(109, 109, 110, 0.45);
 }
 
 /* src/components/forms.css */
@@ -475,24 +480,24 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .emby-select,
 .emby-textarea {
   border: none !important;
-  border-radius: var(--nf-radius) !important;
-  background: #333 !important;
-  color: #fff !important;
+  border-radius: var(--nf-radius);
+  background: var(--nf-input-bg) !important;
+  color: #fff;
 }
 
 .emby-input:focus {
-  box-shadow: 0 0 0 2px var(--nf-red) !important;
+  box-shadow: 0 0 0 2px var(--nf-red);
 }
 
 .checkboxIcon-checked,
 .emby-checkbox:checked + span + .checkboxOutline {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 /* Champ de la page Recherche */
 .searchFields .emby-input {
-  padding: 0.9rem 1.1rem !important;
-  font-size: 1.4rem !important;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.4rem;
 }
 
 /* src/components/lists.css */
@@ -506,18 +511,18 @@ body.nf-scrolled .skinHeader.semiTransparent {
 }
 
 .listItem:hover {
-  background: var(--nf-surface-2) !important;
+  background: var(--nf-surface-2);
 }
 
 /* Flèches de défilement des rangées */
 .emby-scrollbuttons .paper-icon-button-light {
-  border-radius: 0 !important;
-  background: rgba(var(--nf-bg-rgb), 0.7) !important;
-  color: #fff !important;
+  border-radius: 0;
+  background: rgba(var(--nf-bg-rgb), 0.7);
+  color: #fff;
 }
 
 .emby-scrollbuttons .paper-icon-button-light:hover {
-  background: rgba(var(--nf-bg-rgb), 0.95) !important;
+  background: rgba(var(--nf-bg-rgb), 0.95);
 }
 
 /* src/components/dialogs.css */
@@ -529,14 +534,14 @@ body.nf-scrolled .skinHeader.semiTransparent {
 .actionSheet,
 .formDialog {
   border-radius: 12px !important;
-  background: var(--nf-surface) !important;
-  color: #fff !important;
-  box-shadow: var(--nf-shadow-dialog) !important;
+  background: var(--nf-surface);
+  color: #fff;
+  box-shadow: var(--nf-shadow-dialog);
 }
 
 .actionSheetMenuItem:hover,
 .listItem-button:hover {
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .dialogBackdrop {
@@ -549,31 +554,12 @@ body.nf-scrolled .skinHeader.semiTransparent {
    Connexion et choix du profil (« Qui regarde ? »)
    ========================================================================== */
 
-.manualLoginForm,
-.loginPage .cardBox {
-  background: transparent;
-}
-
-/* --- Cartes de profil --- */
-.card.userCard .cardImageContainer,
-.userCard .cardScalable {
-  border-radius: var(--nf-radius) !important;
-}
-
-.card.userCard:hover {
-  transform: scale(1.08);
-}
-
-.card.userCard:hover .cardText {
-  color: #fff;
-}
-
-/* --- Écran « Qui regarde ? » (texte : --nf-profiles-title) --- */
 #loginPage {
-  background: var(--nf-bg) !important;
+  background: var(--nf-bg);
   text-align: center;
 }
 
+/* Titre au-dessus des profils (texte : --nf-profiles-title) */
 #loginPage .visualLoginForm::before {
   content: var(--nf-profiles-title);
   display: block;
@@ -583,45 +569,49 @@ body.nf-scrolled .skinHeader.semiTransparent {
   font-weight: 500;
 }
 
-#loginPage #divUsers,
-#loginPage .itemsContainer {
+/* --- Profils : une carte par utilisateur dans #divUsers --- */
+#divUsers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
 }
 
-#loginPage .card.userCard {
+#divUsers .card {
   width: 10vw;
   min-width: 110px;
   max-width: 180px;
 }
 
-#loginPage .card.userCard .cardScalable,
-#loginPage .card.userCard .cardImageContainer {
+#divUsers .card:hover {
+  transform: scale(1.08);
+}
+
+#divUsers .card .cardScalable,
+#divUsers .card .cardImageContainer {
   border: 3px solid transparent;
-  border-radius: 6px !important;
+  border-radius: 6px;
   transition: border-color 0.2s;
 }
 
-#loginPage .card.userCard:hover .cardImageContainer {
+#divUsers .card:hover .cardImageContainer {
   border-color: #fff;
 }
 
-#loginPage .card.userCard .cardText {
+#divUsers .card .cardText {
   margin-top: 0.6rem;
   color: var(--nf-text-muted);
   font-size: 1.2rem;
   text-align: center;
 }
 
-#loginPage .card.userCard:hover .cardText {
+#divUsers .card:hover .cardText {
   color: #fff;
 }
 
 #loginPage .btnManual,
 #loginPage .btnForgotPassword {
-  color: var(--nf-text-muted) !important;
+  color: var(--nf-text-muted);
 }
 
 /* --- Connexion manuelle --- */
@@ -661,11 +651,11 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 /* --- Conteneurs --- */
 .detailPagePrimaryContainer {
-  background: transparent !important;
+  background: transparent;
 }
 
 #itemDetailPage .detailPagePrimaryContainer {
-  padding-top: 12vh !important;
+  padding-top: 12vh;
 }
 
 #itemDetailPage .detailPageSecondaryContainer {
@@ -676,7 +666,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 #itemDetailPage .detailImageContainer .cardImageContainer,
 #itemDetailPage .detailImageContainer .cardContent,
 #itemDetailPage .detailImageContainer .cardScalable {
-  border-radius: 10px !important;
+  border-radius: 10px;
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
 }
 
@@ -685,10 +675,9 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 }
 
 /* --- Titre, slogan, informations --- */
-.itemName,
-.itemName-primary {
-  font-size: 2.8rem !important;
-  font-weight: 700 !important;
+.itemName {
+  font-size: 2.8rem;
+  font-weight: 700;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
 }
 
@@ -706,7 +695,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 .itemMiscInfo,
 .mediaInfoItem {
-  color: var(--nf-text-dim) !important;
+  color: var(--nf-text-dim);
 }
 
 #itemDetailPage .itemMiscInfo {
@@ -717,13 +706,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 .mediaInfoCriticRating,
 .starRating {
-  color: var(--nf-green) !important;
+  color: var(--nf-green);
 }
 
 .mediaInfoOfficialRating {
   padding: 0 0.4em;
-  border: 1px solid #aaa !important;
-  border-radius: 2px !important;
+  border: 1px solid var(--nf-text-dim);
+  border-radius: 2px;
 }
 
 .overview,
@@ -747,14 +736,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
-  margin: 1.3rem 0 1.5rem !important;
+  margin: 1.3rem 0 1.5rem;
 }
 
 /* Lecture : grand bouton blanc (couleurs dans components/buttons.css) */
-#itemDetailPage .btnPlay,
-#itemDetailPage .btnResume {
+#itemDetailPage .btnPlay {
   padding: 0.75em 2.2em !important;
-  border-radius: 6px !important;
+  border-radius: 6px;
   font-size: 1.15rem;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
 }
@@ -764,16 +752,8 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   color: inherit !important;
 }
 
-/* Les autres actions : boutons ronds */
-#itemDetailPage .btnPlaystate,
-#itemDetailPage .btnUserRating,
-#itemDetailPage .btnMoreCommands,
-#itemDetailPage .btnShuffle,
-#itemDetailPage .btnInstantMix,
-#itemDetailPage .btnReplay,
-#itemDetailPage .btnDownload,
-#itemDetailPage .btnPlayTrailer,
-#itemDetailPage .btnTrailer {
+/* Toutes les autres actions (vu, favori, bande-annonce, plus…) : boutons ronds */
+#itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -781,20 +761,12 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   height: 46px;
   padding: 0 !important;
   border: 2px solid rgba(255, 255, 255, 0.4) !important;
-  border-radius: 50% !important;
-  background: rgba(30, 30, 30, 0.7) !important;
+  border-radius: 50%;
+  background: rgba(var(--nf-bg-rgb), 0.7);
   transition: border-color 0.2s, transform 0.2s;
 }
 
-#itemDetailPage .btnPlaystate:hover,
-#itemDetailPage .btnUserRating:hover,
-#itemDetailPage .btnMoreCommands:hover,
-#itemDetailPage .btnShuffle:hover,
-#itemDetailPage .btnInstantMix:hover,
-#itemDetailPage .btnReplay:hover,
-#itemDetailPage .btnDownload:hover,
-#itemDetailPage .btnPlayTrailer:hover,
-#itemDetailPage .btnTrailer:hover {
+#itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):hover {
   border-color: #fff !important;
   transform: scale(1.08);
 }
@@ -802,14 +774,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 /* --- Genres et tags en pastilles --- */
 #itemDetailPage .itemGenres a,
 #itemDetailPage .genresGroup a,
-#itemDetailPage .itemTags a,
-#itemDetailPage .tagsGroup a {
+#itemDetailPage .itemTags a {
   display: inline-block;
   padding: 0.2em 0.8em;
-  margin: 0 0.4em 0.4em 0 !important;
+  margin: 0 0.4em 0.4em 0;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  color: #ddd !important;
+  color: var(--nf-text-soft);
   font-size: 0.9rem;
   text-decoration: none;
   transition: background 0.2s, border-color 0.2s;
@@ -817,21 +788,20 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .itemGenres a:hover,
 #itemDetailPage .genresGroup a:hover,
-#itemDetailPage .itemTags a:hover,
-#itemDetailPage .tagsGroup a:hover {
+#itemDetailPage .itemTags a:hover {
   background: var(--nf-red);
   border-color: var(--nf-red);
-  color: #fff !important;
+  color: #fff;
 }
 
 /* --- Choix de version, audio, sous-titres --- */
 #itemDetailPage .selectContainer .emby-select-withcolor,
 #itemDetailPage .trackSelections select {
-  padding: 0.6em 0.9em !important;
+  padding: 0.6em 0.9em;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 6px !important;
+  border-radius: 6px;
   background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #fff !important;
+  color: #fff;
 }
 
 #itemDetailPage select option {
@@ -846,8 +816,8 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .detailSectionHeader h2,
 #itemDetailPage .detailSection .sectionTitle {
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 /* --- Épisodes --- */
@@ -859,7 +829,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .listItemImage,
 #itemDetailPage .listItem .cardImageContainer {
-  border-radius: 6px !important;
+  border-radius: 6px;
 }
 
 #itemDetailPage .listItemBodyText {
@@ -868,16 +838,8 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 /* --- Tactile : pas d'agrandissement « collé » après un toucher --- */
 @media (hover: none) {
-  html #itemDetailPage .btnPlaystate:hover:not(:active),
-  html #itemDetailPage .btnUserRating:hover:not(:active),
-  html #itemDetailPage .btnMoreCommands:hover:not(:active),
-  html #itemDetailPage .btnShuffle:hover:not(:active),
-  html #itemDetailPage .btnInstantMix:hover:not(:active),
-  html #itemDetailPage .btnReplay:hover:not(:active),
-  html #itemDetailPage .btnDownload:hover:not(:active),
-  html #itemDetailPage .btnPlayTrailer:hover:not(:active),
-  html #itemDetailPage .btnTrailer:hover:not(:active) {
-    transform: none !important;
+  html #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):hover:not(:active) {
+    transform: none;
   }
 }
 
@@ -887,7 +849,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
    ========================================================================== */
 
 .libraryPage .itemsContainer.vertical-wrap {
-  padding: 0.5rem var(--nf-gutter) 3rem !important;
+  padding: 0.5rem var(--nf-gutter) 3rem;
 }
 
 .libraryPage .card .cardText-first {
@@ -910,7 +872,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 /* --- Sélecteur alphabétique --- */
 .alphaPicker .alphaPickerButton {
   border-radius: var(--nf-radius);
-  color: #777;
+  color: var(--nf-text-muted);
   transition: color 0.2s, background 0.2s;
 }
 
@@ -919,8 +881,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   color: #fff;
 }
 
-.alphaPicker .alphaPickerButton-selected,
-.alphaPicker .alphaPickerButton.selected {
+.alphaPicker .alphaPickerButton-selected {
   color: var(--nf-red) !important;
   font-weight: 800;
 }
@@ -978,8 +939,6 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
    Sinon le fond du thème recouvre la vidéo (son OK, image grise).
    body.nf-video est posé par les scripts ; :has() prend le relais sans eux. */
 #videoOsdPage,
-#videoOsdPage.page,
-.videoOsdPage,
 body.nf-video .page,
 body.nf-video .libraryPage,
 body:has(#videoOsdPage:not(.hide)) .page,
@@ -990,8 +949,8 @@ body:has(#videoOsdPage:not(.hide)) .libraryPage {
 
 body.nf-video,
 body:has(#videoOsdPage:not(.hide)) {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: transparent;
+  background-color: transparent;
 }
 
 html:has(body.nf-video),
@@ -1003,42 +962,42 @@ body.nf-video .backgroundContainer,
 body.nf-video .backdropContainer,
 body:has(#videoOsdPage:not(.hide)) .backgroundContainer,
 body:has(#videoOsdPage:not(.hide)) .backdropContainer {
-  display: none !important;
+  display: none;
 }
 
 body.nf-video .page:not(.hide),
 body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
-  animation: none !important;
+  animation: none;
 }
 
 /* --- Bandeaux haut et bas --- */
 .osdHeader,
 .skinHeader.osdHeader {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0)) !important;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
 }
 
 .videoOsdBottom {
   padding-bottom: 1.2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
 .osdTitle,
 .osdHeader .pageTitle {
-  color: #fff !important;
-  font-family: var(--nf-font) !important;
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
+  color: #fff;
+  font-family: var(--nf-font);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .osdMediaInfo,
 .osdSecondaryMediaInfo {
-  color: var(--nf-text-dim) !important;
+  color: var(--nf-text-dim);
 }
 
 /* --- Barres de progression et de volume : rouge --- */
 .osdControls .sliderBubble,
 .mdl-slider-background-lower {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 .mdl-slider::-webkit-slider-thumb {
@@ -1048,16 +1007,16 @@ body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
 .osdPositionSlider .mdl-slider-background-lower,
 .videoOsdBottom .mdl-slider-background-lower,
 .videoOsdBottom .sliderBubble {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 .videoOsdBottom .mdl-slider-background-upper {
-  background: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* La barre s'épaissit au survol */
 .videoOsdBottom .mdl-slider-background-flex {
-  height: 5px !important;
+  height: 5px;
   border-radius: 3px;
   transition: height 0.15s;
 }
@@ -1093,8 +1052,7 @@ body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
   color: #fff !important;
 }
 
-.videoOsdBottom .btnPause .material-icons,
-.videoOsdBottom .btnPlay .material-icons {
+.videoOsdBottom .btnPause .material-icons {
   font-size: 2.6rem;
 }
 
@@ -1330,7 +1288,7 @@ body.nf-library .skinHeader .headerBackButton {
   border: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  color: #bbb;
+  color: var(--nf-text-dim);
   cursor: pointer;
   font: inherit;
   font-size: 0.9rem;
@@ -1393,7 +1351,7 @@ body.nf-video #nf-subnav {
     max-height: 70vh;
     overflow-y: auto;
     padding: 0.4rem;
-    border: 1px solid #333;
+    border: 1px solid var(--nf-border);
     border-radius: 8px;
     background: var(--nf-overlay);
     box-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
@@ -1579,7 +1537,7 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
   margin-top: 0.5rem;
   padding: 1rem;
   overflow: auto;
-  border: 1px solid #333;
+  border: 1px solid var(--nf-border);
   border-radius: 8px;
   background: var(--nf-overlay);
   box-shadow: var(--nf-shadow-dialog);
@@ -1594,7 +1552,7 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
   border: 0;
   border-radius: var(--nf-radius);
   background: none;
-  color: #ddd;
+  color: var(--nf-text-soft);
   cursor: pointer;
   font: inherit;
   text-align: left;
@@ -1707,7 +1665,7 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
 .nfl-land {
   width: clamp(200px, 17vw, 290px);
   aspect-ratio: 16 / 9;
-  background: #222;
+  background: var(--nf-placeholder);
   scroll-snap-align: start;
 }
 
@@ -1739,7 +1697,7 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
 
 .nfl-cap span {
   overflow: hidden;
-  color: #bbb;
+  color: var(--nf-text-dim);
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1791,8 +1749,8 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
   width: 100%;
   height: 100%;
   padding: 0.6rem;
-  background: #2a2a2a;
-  color: #aaa;
+  background: var(--nf-placeholder);
+  color: var(--nf-text-dim);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -1825,9 +1783,9 @@ body.nf-lib-on .libraryPage:not(.homePage) > :not(#nf-lib) {
 .nfl-filter,
 .nfl-sort {
   padding: 0.55rem 0.8rem;
-  border: 1px solid #444;
+  border: 1px solid var(--nf-border-strong);
   border-radius: var(--nf-radius);
-  background: #262626;
+  background: var(--nf-input-bg);
   color: #fff;
   font: inherit;
   font-size: 0.9rem;
@@ -1863,7 +1821,7 @@ html[data-nf-density="large"] .nfl-grid {
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border-radius: 6px;
-  background: #222;
+  background: var(--nf-placeholder);
 }
 
 .nfl-pimg img {
@@ -1883,14 +1841,14 @@ html[data-nf-density="large"] .nfl-grid {
 }
 
 .nfl-psub {
-  color: #999;
+  color: var(--nf-text-muted);
   font-size: 0.75rem;
 }
 
 .nfl-empty {
   grid-column: 1 / -1;
   padding: 3rem 0;
-  color: #999;
+  color: var(--nf-text-muted);
   text-align: center;
 }
 
@@ -2059,7 +2017,7 @@ html.nf-modern #nf-rand {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--nf-bg, #141414);
+  background: var(--nf-bg);
   color: #fff;
 }
 
@@ -2175,7 +2133,7 @@ html.nf-native-bar #nf-top {
   display: none;
   min-width: 230px;
   padding: 0.5rem;
-  border: 1px solid #333;
+  border: 1px solid var(--nf-border);
   border-radius: 8px;
   background: var(--nf-overlay);
   box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
@@ -2188,8 +2146,8 @@ html.nf-native-bar #nf-top {
 .nf-um-name {
   margin-bottom: 0.3rem;
   padding: 0.5rem 0.7rem;
-  border-bottom: 1px solid #2a2a2a;
-  color: #aaa;
+  border-bottom: 1px solid var(--nf-border-subtle);
+  color: var(--nf-text-dim);
   font-size: 0.85rem;
 }
 
@@ -2200,7 +2158,7 @@ html.nf-native-bar #nf-top {
   border: 0;
   border-radius: 6px;
   background: none;
-  color: #eee;
+  color: var(--nf-text-soft);
   cursor: pointer;
   font: inherit;
   font-size: 0.92rem;
@@ -2338,7 +2296,7 @@ body.nf-video #nf-rand {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--nf-radius);
   background: rgba(255, 255, 255, 0.12);
-  color: #eee;
+  color: var(--nf-text-soft);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -2352,7 +2310,7 @@ body.nf-video #nf-rand {
 
 .nf-chip.dim {
   background: transparent;
-  color: #aaa;
+  color: var(--nf-text-dim);
   font-weight: 500;
 }
 
@@ -2519,7 +2477,7 @@ html #nf-panel {
     z-index: 100001;
     width: 42px;
     height: 42px;
-    background: rgba(24, 24, 24, 0.85);
+    background: rgba(var(--nf-bg-rgb), 0.85);
   }
 
   html .nfm-logo {

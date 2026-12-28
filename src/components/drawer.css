@@ -3,8 +3,8 @@
    ========================================================================== */
 
 .mainDrawer {
-  background: var(--nf-drawer-bg) !important;
-  border-right: 1px solid #222;
+  background: var(--nf-drawer-bg);
+  border-right: 1px solid var(--nf-border-subtle);
 }
 
 .navMenuOption:hover {
@@ -13,6 +13,6 @@
 
 .navMenuOption-selected {
   background: transparent !important;
-  color: var(--nf-red) !important;
+  color: var(--nf-red);
   border-left: 4px solid var(--nf-red);
 }

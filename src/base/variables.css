@@ -19,12 +19,19 @@
   --nf-surface-2: #2f2f2f;
   --nf-drawer-bg: #0b0b0b;
   --nf-overlay: rgba(var(--nf-bg-rgb), 0.97); /* barres et menus une fois opaques */
+  --nf-input-bg: #333; /* champs de saisie */
+  --nf-placeholder: #222; /* fond d'une image pas encore chargée */
+
+  /* Bordures */
+  --nf-border: #333; /* menus et panneaux */
+  --nf-border-subtle: #222; /* séparateurs discrets */
+  --nf-border-strong: #444; /* contours de champs, curseur des barres de défilement */
 
   /* Textes */
   --nf-text: #ffffff;
-  --nf-text-soft: #e5e5e5;
-  --nf-text-dim: #b3b3b3;
-  --nf-text-muted: #808080;
+  --nf-text-soft: #e5e5e5; /* textes secondaires clairs */
+  --nf-text-dim: #b3b3b3; /* infos, légendes */
+  --nf-text-muted: #808080; /* textes discrets */
 
   /* Typographie */
   --nf-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;

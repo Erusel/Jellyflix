@@ -1,6 +1,6 @@
 # Jellyflix
 
-Thème inspiré de Netflix pour le client web de **Jellyfin 10.11.x** : fond sombre, accent rouge, affiches qui s'agrandissent au survol, page de détails façon « fiche », écran « Qui regarde ? », lecteur épuré.
+Thème inspiré de Netflix pour le client web de **Jellyfin 10.11 et 12.x** : fond sombre, accent rouge, affiches qui s'agrandissent au survol, page de détails façon « fiche », écran « Qui regarde ? », lecteur épuré.
 
 > Projet indépendant, sans lien avec Netflix.
 
@@ -14,7 +14,7 @@ Dans Jellyfin : **Tableau de bord → Général → CSS personnalisé**, collez 
 
 Enregistrez, puis rechargez la page (Ctrl + F5).
 
-- **Version figée** (ne change plus) : remplacez `@main` par un numéro de version, par exemple `@v1.0.0`.
+- **Version figée** (ne change plus) : remplacez `@main` par un numéro de version, par exemple `@v1.1.0`.
 - **Pour un seul utilisateur** plutôt que tout le serveur : **Réglages → Affichage → CSS personnalisé**.
 - **Mode d'affichage conseillé** : Desktop (Legacy) (Réglages → Affichage). Le mode « Modern » est pris en charge au mieux.
 
@@ -36,7 +36,9 @@ Les couleurs, polices, marges et textes sont des variables CSS. Redéclarez cell
 | `--nf-red` | `#e50914` | accent : logo, progression, onglet actif… |
 | `--nf-bg` et `--nf-bg-rgb` | `#141414` et `20, 20, 20` | fond (changez les deux ensemble) |
 | `--nf-surface`, `--nf-surface-2` | `#181818`, `#2f2f2f` | cartes, fenêtres, survols |
-| `--nf-text`, `--nf-text-soft`, `--nf-text-dim`, `--nf-text-muted` | blanc → gris | textes |
+| `--nf-input-bg`, `--nf-placeholder` | `#333`, `#222` | champs de saisie, fond des images pas encore chargées |
+| `--nf-border`, `--nf-border-subtle`, `--nf-border-strong` | `#333`, `#222`, `#444` | bordures des menus, séparateurs, contours de champs |
+| `--nf-text`, `--nf-text-soft`, `--nf-text-dim`, `--nf-text-muted` | `#fff`, `#e5e5e5`, `#b3b3b3`, `#808080` | textes, du plus clair au plus discret |
 | `--nf-font`, `--nf-font-display` | Inter, Bebas Neue | polices du texte et du logo |
 | `--nf-brand` | `"JELLYFLIX"` | texte du logo |
 | `--nf-profiles-title` | `"Qui regarde ?"` | titre de l'écran des profils |
@@ -108,7 +110,8 @@ Pour essayer une modification sans la publier, collez le contenu de `dist/jellyf
 Conventions :
 
 - tout ce qui appartient au thème (variables, classes, ids) commence par `nf-` ;
-- `!important` sert uniquement à passer devant les styles de Jellyfin ;
+- pas de couleur en dur hors blanc, noir et voiles transparents : utilisez les variables ;
+- `!important` uniquement quand il est nécessaire (sélecteur Jellyfin plus spécifique, style inline, ou autre `!important`). Ceux du thème ont été vérifiés un par un sur un vrai serveur ;
 - les adaptations mobile et tactile sont à la fin du fichier du composant concerné.
 
 ### Classes posées par les scripts

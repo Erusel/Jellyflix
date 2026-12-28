@@ -2,31 +2,12 @@
    Connexion et choix du profil (« Qui regarde ? »)
    ========================================================================== */
 
-.manualLoginForm,
-.loginPage .cardBox {
-  background: transparent;
-}
-
-/* --- Cartes de profil --- */
-.card.userCard .cardImageContainer,
-.userCard .cardScalable {
-  border-radius: var(--nf-radius) !important;
-}
-
-.card.userCard:hover {
-  transform: scale(1.08);
-}
-
-.card.userCard:hover .cardText {
-  color: #fff;
-}
-
-/* --- Écran « Qui regarde ? » (texte : --nf-profiles-title) --- */
 #loginPage {
-  background: var(--nf-bg) !important;
+  background: var(--nf-bg);
   text-align: center;
 }
 
+/* Titre au-dessus des profils (texte : --nf-profiles-title) */
 #loginPage .visualLoginForm::before {
   content: var(--nf-profiles-title);
   display: block;
@@ -36,45 +17,49 @@
   font-weight: 500;
 }
 
-#loginPage #divUsers,
-#loginPage .itemsContainer {
+/* --- Profils : une carte par utilisateur dans #divUsers --- */
+#divUsers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
 }
 
-#loginPage .card.userCard {
+#divUsers .card {
   width: 10vw;
   min-width: 110px;
   max-width: 180px;
 }
 
-#loginPage .card.userCard .cardScalable,
-#loginPage .card.userCard .cardImageContainer {
+#divUsers .card:hover {
+  transform: scale(1.08);
+}
+
+#divUsers .card .cardScalable,
+#divUsers .card .cardImageContainer {
   border: 3px solid transparent;
-  border-radius: 6px !important;
+  border-radius: 6px;
   transition: border-color 0.2s;
 }
 
-#loginPage .card.userCard:hover .cardImageContainer {
+#divUsers .card:hover .cardImageContainer {
   border-color: #fff;
 }
 
-#loginPage .card.userCard .cardText {
+#divUsers .card .cardText {
   margin-top: 0.6rem;
   color: var(--nf-text-muted);
   font-size: 1.2rem;
   text-align: center;
 }
 
-#loginPage .card.userCard:hover .cardText {
+#divUsers .card:hover .cardText {
   color: #fff;
 }
 
 #loginPage .btnManual,
 #loginPage .btnForgotPassword {
-  color: var(--nf-text-muted) !important;
+  color: var(--nf-text-muted);
 }
 
 /* --- Connexion manuelle --- */

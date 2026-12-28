@@ -33,7 +33,7 @@ body.nf-video #nf-rand {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--nf-radius);
   background: rgba(255, 255, 255, 0.12);
-  color: #eee;
+  color: var(--nf-text-soft);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -47,7 +47,7 @@ body.nf-video #nf-rand {
 
 .nf-chip.dim {
   background: transparent;
-  color: #aaa;
+  color: var(--nf-text-dim);
   font-weight: 500;
 }
 

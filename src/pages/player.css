@@ -6,8 +6,6 @@
    Sinon le fond du thème recouvre la vidéo (son OK, image grise).
    body.nf-video est posé par les scripts ; :has() prend le relais sans eux. */
 #videoOsdPage,
-#videoOsdPage.page,
-.videoOsdPage,
 body.nf-video .page,
 body.nf-video .libraryPage,
 body:has(#videoOsdPage:not(.hide)) .page,
@@ -18,8 +16,8 @@ body:has(#videoOsdPage:not(.hide)) .libraryPage {
 
 body.nf-video,
 body:has(#videoOsdPage:not(.hide)) {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: transparent;
+  background-color: transparent;
 }
 
 html:has(body.nf-video),
@@ -31,42 +29,42 @@ body.nf-video .backgroundContainer,
 body.nf-video .backdropContainer,
 body:has(#videoOsdPage:not(.hide)) .backgroundContainer,
 body:has(#videoOsdPage:not(.hide)) .backdropContainer {
-  display: none !important;
+  display: none;
 }
 
 body.nf-video .page:not(.hide),
 body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
-  animation: none !important;
+  animation: none;
 }
 
 /* --- Bandeaux haut et bas --- */
 .osdHeader,
 .skinHeader.osdHeader {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0)) !important;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
 }
 
 .videoOsdBottom {
   padding-bottom: 1.2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
 .osdTitle,
 .osdHeader .pageTitle {
-  color: #fff !important;
-  font-family: var(--nf-font) !important;
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
+  color: #fff;
+  font-family: var(--nf-font);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .osdMediaInfo,
 .osdSecondaryMediaInfo {
-  color: var(--nf-text-dim) !important;
+  color: var(--nf-text-dim);
 }
 
 /* --- Barres de progression et de volume : rouge --- */
 .osdControls .sliderBubble,
 .mdl-slider-background-lower {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 .mdl-slider::-webkit-slider-thumb {
@@ -76,16 +74,16 @@ body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
 .osdPositionSlider .mdl-slider-background-lower,
 .videoOsdBottom .mdl-slider-background-lower,
 .videoOsdBottom .sliderBubble {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 .videoOsdBottom .mdl-slider-background-upper {
-  background: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* La barre s'épaissit au survol */
 .videoOsdBottom .mdl-slider-background-flex {
-  height: 5px !important;
+  height: 5px;
   border-radius: 3px;
   transition: height 0.15s;
 }
@@ -121,8 +119,7 @@ body:has(#videoOsdPage:not(.hide)) .page:not(.hide) {
   color: #fff !important;
 }
 
-.videoOsdBottom .btnPause .material-icons,
-.videoOsdBottom .btnPlay .material-icons {
+.videoOsdBottom .btnPause .material-icons {
   font-size: 2.6rem;
 }
 

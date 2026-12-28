@@ -25,11 +25,11 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 /* --- Conteneurs --- */
 .detailPagePrimaryContainer {
-  background: transparent !important;
+  background: transparent;
 }
 
 #itemDetailPage .detailPagePrimaryContainer {
-  padding-top: 12vh !important;
+  padding-top: 12vh;
 }
 
 #itemDetailPage .detailPageSecondaryContainer {
@@ -40,7 +40,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 #itemDetailPage .detailImageContainer .cardImageContainer,
 #itemDetailPage .detailImageContainer .cardContent,
 #itemDetailPage .detailImageContainer .cardScalable {
-  border-radius: 10px !important;
+  border-radius: 10px;
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
 }
 
@@ -49,10 +49,9 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 }
 
 /* --- Titre, slogan, informations --- */
-.itemName,
-.itemName-primary {
-  font-size: 2.8rem !important;
-  font-weight: 700 !important;
+.itemName {
+  font-size: 2.8rem;
+  font-weight: 700;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
 }
 
@@ -70,7 +69,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 .itemMiscInfo,
 .mediaInfoItem {
-  color: var(--nf-text-dim) !important;
+  color: var(--nf-text-dim);
 }
 
 #itemDetailPage .itemMiscInfo {
@@ -81,13 +80,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 .mediaInfoCriticRating,
 .starRating {
-  color: var(--nf-green) !important;
+  color: var(--nf-green);
 }
 
 .mediaInfoOfficialRating {
   padding: 0 0.4em;
-  border: 1px solid #aaa !important;
-  border-radius: 2px !important;
+  border: 1px solid var(--nf-text-dim);
+  border-radius: 2px;
 }
 
 .overview,
@@ -111,14 +110,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
-  margin: 1.3rem 0 1.5rem !important;
+  margin: 1.3rem 0 1.5rem;
 }
 
 /* Lecture : grand bouton blanc (couleurs dans components/buttons.css) */
-#itemDetailPage .btnPlay,
-#itemDetailPage .btnResume {
+#itemDetailPage .btnPlay {
   padding: 0.75em 2.2em !important;
-  border-radius: 6px !important;
+  border-radius: 6px;
   font-size: 1.15rem;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
 }
@@ -128,16 +126,8 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   color: inherit !important;
 }
 
-/* Les autres actions : boutons ronds */
-#itemDetailPage .btnPlaystate,
-#itemDetailPage .btnUserRating,
-#itemDetailPage .btnMoreCommands,
-#itemDetailPage .btnShuffle,
-#itemDetailPage .btnInstantMix,
-#itemDetailPage .btnReplay,
-#itemDetailPage .btnDownload,
-#itemDetailPage .btnPlayTrailer,
-#itemDetailPage .btnTrailer {
+/* Toutes les autres actions (vu, favori, bande-annonce, plus…) : boutons ronds */
+#itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -145,20 +135,12 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   height: 46px;
   padding: 0 !important;
   border: 2px solid rgba(255, 255, 255, 0.4) !important;
-  border-radius: 50% !important;
-  background: rgba(30, 30, 30, 0.7) !important;
+  border-radius: 50%;
+  background: rgba(var(--nf-bg-rgb), 0.7);
   transition: border-color 0.2s, transform 0.2s;
 }
 
-#itemDetailPage .btnPlaystate:hover,
-#itemDetailPage .btnUserRating:hover,
-#itemDetailPage .btnMoreCommands:hover,
-#itemDetailPage .btnShuffle:hover,
-#itemDetailPage .btnInstantMix:hover,
-#itemDetailPage .btnReplay:hover,
-#itemDetailPage .btnDownload:hover,
-#itemDetailPage .btnPlayTrailer:hover,
-#itemDetailPage .btnTrailer:hover {
+#itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):hover {
   border-color: #fff !important;
   transform: scale(1.08);
 }
@@ -166,14 +148,13 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 /* --- Genres et tags en pastilles --- */
 #itemDetailPage .itemGenres a,
 #itemDetailPage .genresGroup a,
-#itemDetailPage .itemTags a,
-#itemDetailPage .tagsGroup a {
+#itemDetailPage .itemTags a {
   display: inline-block;
   padding: 0.2em 0.8em;
-  margin: 0 0.4em 0.4em 0 !important;
+  margin: 0 0.4em 0.4em 0;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  color: #ddd !important;
+  color: var(--nf-text-soft);
   font-size: 0.9rem;
   text-decoration: none;
   transition: background 0.2s, border-color 0.2s;
@@ -181,21 +162,20 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .itemGenres a:hover,
 #itemDetailPage .genresGroup a:hover,
-#itemDetailPage .itemTags a:hover,
-#itemDetailPage .tagsGroup a:hover {
+#itemDetailPage .itemTags a:hover {
   background: var(--nf-red);
   border-color: var(--nf-red);
-  color: #fff !important;
+  color: #fff;
 }
 
 /* --- Choix de version, audio, sous-titres --- */
 #itemDetailPage .selectContainer .emby-select-withcolor,
 #itemDetailPage .trackSelections select {
-  padding: 0.6em 0.9em !important;
+  padding: 0.6em 0.9em;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 6px !important;
+  border-radius: 6px;
   background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #fff !important;
+  color: #fff;
 }
 
 #itemDetailPage select option {
@@ -210,8 +190,8 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .detailSectionHeader h2,
 #itemDetailPage .detailSection .sectionTitle {
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 /* --- Épisodes --- */
@@ -223,7 +203,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 #itemDetailPage .listItemImage,
 #itemDetailPage .listItem .cardImageContainer {
-  border-radius: 6px !important;
+  border-radius: 6px;
 }
 
 #itemDetailPage .listItemBodyText {
@@ -232,15 +212,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
 
 /* --- Tactile : pas d'agrandissement « collé » après un toucher --- */
 @media (hover: none) {
-  html #itemDetailPage .btnPlaystate:hover:not(:active),
-  html #itemDetailPage .btnUserRating:hover:not(:active),
-  html #itemDetailPage .btnMoreCommands:hover:not(:active),
-  html #itemDetailPage .btnShuffle:hover:not(:active),
-  html #itemDetailPage .btnInstantMix:hover:not(:active),
-  html #itemDetailPage .btnReplay:hover:not(:active),
-  html #itemDetailPage .btnDownload:hover:not(:active),
-  html #itemDetailPage .btnPlayTrailer:hover:not(:active),
-  html #itemDetailPage .btnTrailer:hover:not(:active) {
-    transform: none !important;
+  html #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):hover:not(:active) {
+    transform: none;
   }
 }

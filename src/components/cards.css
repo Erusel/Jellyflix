@@ -24,7 +24,7 @@
 .cardScalable,
 .cardImageContainer,
 .cardContent {
-  border-radius: var(--nf-radius) !important;
+  border-radius: var(--nf-radius);
   background-color: var(--nf-surface) !important;
 }
 
@@ -41,7 +41,7 @@
 /* --- Overlay au survol : bouton lecture blanc, rouge au survol --- */
 .cardOverlayContainer {
   border-radius: var(--nf-radius);
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1)) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1));
 }
 
 .cardOverlayButton-br .cardOverlayFab-primary,
@@ -58,21 +58,20 @@
 
 /* --- Barre de progression --- */
 .itemProgressBar {
-  height: 3px !important;
-  border-radius: 0 !important;
-  background: rgba(255, 255, 255, 0.25) !important;
+  height: 3px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .itemProgressBarForeground {
-  background: var(--nf-red) !important;
+  background: var(--nf-red);
 }
 
 /* --- Badges (non vus, nombre d'épisodes…) --- */
 .countIndicator,
-.playedIndicator,
-.unplayedIndicator {
-  background: var(--nf-red) !important;
-  color: #fff !important;
+.playedIndicator {
+  background: var(--nf-red);
+  color: #fff;
 }
 
 /* --- Tactile : pas d'agrandissement « collé » après un toucher --- */
