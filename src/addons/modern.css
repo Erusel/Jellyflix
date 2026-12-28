@@ -52,7 +52,7 @@ html.nf-modern body.nf-mhome-on.nf-scrolled .MuiAppBar-root {
 }
 
 /* --- Barre Jellyflix (jellyflix-nav.js) à la place de la barre MUI ---
-   Réglage « Barre Jellyflix (mode Modern) » dans le panneau ⚙ ou le menu du compte. */
+   Réglage « Barre Jellyflix (mode Modern) » dans la page Réglages ou le menu du compte. */
 html.nf-modern-nav:not(.nf-native-bar) .MuiAppBar-root,
 html.nf-modern-nav:not(.nf-native-bar) .MuiDrawer-docked {
   display: none !important;
@@ -114,70 +114,6 @@ html.nf-native-bar #nf-top {
   font-size: 1.6rem;
 }
 
-/* --- Avatar et menu du compte --- */
-.nf-user {
-  position: relative;
-  margin-left: 0.3rem;
-}
-
-.nf-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--nf-red) center / cover no-repeat;
-  color: #fff;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-}
-
-.nf-umenu {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  display: none;
-  min-width: 230px;
-  padding: 0.5rem;
-  border: 1px solid var(--nf-border);
-  border-radius: 8px;
-  background: var(--nf-overlay);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
-}
-
-.nf-user.open .nf-umenu {
-  display: block;
-}
-
-.nf-um-name {
-  margin-bottom: 0.3rem;
-  padding: 0.5rem 0.7rem;
-  border-bottom: 1px solid var(--nf-border-subtle);
-  color: var(--nf-text-dim);
-  font-size: 0.85rem;
-}
-
-.nf-um-item {
-  display: block;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--nf-text-soft);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.92rem;
-  text-align: left;
-}
-
-.nf-um-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
 /* --- Bouton flottant « Retour » --- */
 #nf-back {
   position: fixed;
@@ -219,7 +155,7 @@ html #nf-back {
     padding: env(safe-area-inset-top, 0px) 4% 0;
   }
 
-  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  /* « Surprends-moi » reste disponible dans la page Réglages */
   html #nf-rand-top {
     display: none !important;
   }
@@ -228,22 +164,12 @@ html #nf-back {
     gap: 0.1rem;
   }
 
-  html .nf-umenu {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 62px);
-    right: 3vw;
-  }
 }
 
 /* --- Tactile --- */
 @media (hover: none) {
-  html .nf-dice:hover .material-icons,
-  html .nf-avatar:hover:not(:active) {
+  html .nf-dice:hover .material-icons {
     transform: none !important;
-  }
-
-  html .nf-avatar:hover {
-    box-shadow: none;
   }
 
   html .nf-dice:hover {
@@ -257,14 +183,5 @@ html #nf-back {
     align-items: center;
     min-width: 44px;
     min-height: 44px;
-  }
-
-  html .nf-avatar {
-    width: 36px;
-    height: 36px;
-  }
-
-  html .nf-um-item {
-    padding: 0.8rem 0.8rem;
   }
 }

@@ -42,3 +42,18 @@
   font-size: 5rem;
   letter-spacing: 4px;
 }
+
+/* Barre MUI de Jellyfin 12 (pages de connexion, ou « barre d'origine ») :
+   l'icône Jellyfin du lien d'accueil devient le logo texte */
+.MuiAppBar-root a[href="#/"] .MuiButton-startIcon > img[src*="icon-transparent"] {
+  display: none;
+}
+
+.MuiAppBar-root a[href="#/"] .MuiButton-startIcon:has(> img[src*="icon-transparent"])::after {
+  content: var(--nf-brand);
+  color: var(--nf-red);
+  font-family: var(--nf-font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}

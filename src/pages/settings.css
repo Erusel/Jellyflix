@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Pages de réglages de l'utilisateur (.userPreferencesPage)
+   Profil, Affichage, Accueil, Lecture, Sous-titres, Contrôles, Connexion rapide :
+   sections en cartes, champs arrondis, cases à cocher en interrupteurs.
+   Avec Jellyflix Core, ces pages ont en plus un menu latéral, un titre et une
+   barre « Sauvegarder » qui suit l'écran ; la page « Réglages » elle-même est
+   entièrement redessinée par le plugin.
+   ========================================================================== */
+
+.userPreferencesPage {
+  --nf-set-card: var(--nf-surface);
+  --nf-set-line: var(--nf-border-subtle);
+  --nf-set-field: var(--nf-surface-2);
+  --nf-set-field-line: var(--nf-border);
+}
+
+/* --- Sections : une carte chacune --- */
+.userPreferencesPage form > .verticalSection:not(.hide),
+.userPreferencesPage form > .qualitySections > .verticalSection:not(.hide),
+.userPreferencesPage form > .checkboxContainer,
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root,
+.userPreferencesPage .readOnlyContent > .verticalSection:not(.hide) {
+  margin: 0 0 1.1rem !important;
+  padding: 1.4rem 1.6rem 0.6rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+.userPreferencesPage form > .checkboxContainer {
+  padding-bottom: 1.2rem;
+}
+
+.userPreferencesPage .sectionTitle,
+.userPreferencesPage h2.MuiTypography-root {
+  margin: 0 0 1.2rem !important;
+  color: #fff;
+  font-family: var(--nf-font) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root > h2.MuiTypography-root {
+  margin-bottom: 0.2rem !important;
+}
+
+.userPreferencesPage h3.sectionTitle {
+  margin-top: 1.6rem !important;
+  font-size: 1rem !important;
+}
+
+/* --- Champs --- */
+.userPreferencesPage .selectContainer,
+.userPreferencesPage .inputContainer,
+.userPreferencesPage .checkboxContainer {
+  margin-bottom: 1.4em;
+}
+
+.userPreferencesPage .selectLabel,
+.userPreferencesPage .inputLabel {
+  display: block;
+  margin-bottom: 0.5em;
+  color: var(--nf-text-dim);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.userPreferencesPage .inputLabelFocused {
+  color: #fff;
+}
+
+.userPreferencesPage .emby-select-withcolor,
+.userPreferencesPage .emby-input,
+.userPreferencesPage .emby-textarea {
+  padding: 0.7em 0.95em;
+  border: 1px solid var(--nf-set-field-line) !important;
+  border-radius: 6px;
+  background: var(--nf-set-field) !important;
+  color: #fff;
+  font-size: 0.98rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.userPreferencesPage .emby-select-withcolor {
+  padding-right: 2.6em;
+}
+
+.userPreferencesPage .emby-select-withcolor:hover,
+.userPreferencesPage .emby-input:hover {
+  border-color: var(--nf-border-strong) !important;
+}
+
+.userPreferencesPage .emby-select-withcolor:focus,
+.userPreferencesPage .emby-input:focus,
+.userPreferencesPage .emby-textarea:focus {
+  border-color: var(--nf-red) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nf-red) 30%, transparent);
+  outline: none;
+}
+
+.userPreferencesPage .selectArrowContainer {
+  color: var(--nf-text-dim);
+}
+
+.userPreferencesPage .fieldDescription,
+.userPreferencesPage .MuiFormHelperText-root {
+  margin-top: 0.45em;
+  color: var(--nf-text-muted) !important;
+  font-family: var(--nf-font);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.userPreferencesPage a:not(.emby-button):not(.nf-side-a) {
+  color: var(--nf-link);
+}
+
+/* --- Cases à cocher → interrupteurs --- */
+.userPreferencesPage .emby-checkbox-label {
+  height: auto;
+  min-height: 1.7em;
+  padding-left: 3.6em;
+}
+
+.userPreferencesPage .checkboxLabel {
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.userPreferencesPage .checkboxOutline {
+  top: 50%;
+  width: 2.75em;
+  height: 1.6em;
+  overflow: visible;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nf-border-strong);
+  transform: translateY(-50%);
+  transition: background 0.2s;
+}
+
+.userPreferencesPage .emby-checkbox + span + .checkboxOutline > .checkboxIcon.checkboxIcon {
+  display: none !important;
+}
+
+.userPreferencesPage .checkboxOutline::after {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 0.2em;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+.userPreferencesPage .emby-checkbox:checked + span + .checkboxOutline {
+  background: var(--nf-red);
+}
+
+.userPreferencesPage .emby-checkbox:checked + span + .checkboxOutline::after {
+  transform: translateX(1.15em);
+}
+
+.userPreferencesPage .emby-checkbox:focus-visible + span + .checkboxOutline {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.userPreferencesPage .emby-checkbox[disabled] + span + .checkboxOutline {
+  opacity: 0.45;
+}
+
+.userPreferencesPage .checkboxFieldDescription {
+  padding-left: 3.85em;
+}
+
+/* --- Formulaires en MUI (page Affichage) --- */
+.userPreferencesPage .MuiFilledInput-root {
+  border: 1px solid var(--nf-set-field-line);
+  border-radius: 6px !important;
+  background: var(--nf-set-field) !important;
+  font-family: var(--nf-font);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.userPreferencesPage .MuiFilledInput-root::before,
+.userPreferencesPage .MuiFilledInput-root::after {
+  display: none;
+}
+
+.userPreferencesPage .MuiFilledInput-root:hover {
+  border-color: var(--nf-border-strong);
+}
+
+.userPreferencesPage .MuiFilledInput-root.Mui-focused {
+  border-color: var(--nf-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nf-red) 30%, transparent);
+}
+
+.userPreferencesPage .MuiInputLabel-root,
+.userPreferencesPage .MuiFormControlLabel-label {
+  font-family: var(--nf-font) !important;
+}
+
+.userPreferencesPage .MuiInputLabel-root {
+  color: var(--nf-text-dim) !important;
+  font-weight: 600;
+}
+
+.userPreferencesPage .MuiCheckbox-root.Mui-checked {
+  color: var(--nf-red) !important;
+}
+
+.userPreferencesPage .MuiFormControl-root {
+  margin-bottom: 0.4rem;
+}
+
+/* --- Bouton « Sauvegarder » --- */
+.userPreferencesPage form > .btnSave,
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root,
+.userPreferencesPage .updatePasswordForm .button-submit {
+  width: fit-content;
+  min-width: 13em;
+  margin: 0.4rem 0 1.5rem;
+  padding: 0.8em 2em;
+  border-radius: 4px;
+  background: #fff !important;
+  color: #000 !important;
+  font-family: var(--nf-font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root {
+  align-self: flex-start;
+}
+
+.userPreferencesPage form > .btnSave:hover,
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root:hover,
+.userPreferencesPage .updatePasswordForm .button-submit:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* --- Profil : photo, nom, mot de passe --- */
+#userProfilePage .readOnlyContent {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0 0 1.1rem;
+  padding: 1.6rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+#userProfilePage .imagePlaceHolder {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--nf-surface-2);
+}
+
+#userProfilePage #image {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 8px;
+  background-color: var(--nf-surface-2);
+  background-position: center !important;
+  background-size: cover !important;
+  cursor: pointer;
+}
+
+/* « Modifier » au survol de la photo */
+#userProfilePage .imagePlaceHolder::after {
+  content: "edit";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-family: "Material Icons";
+  font-size: 2rem;
+  font-feature-settings: "liga";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#userProfilePage .imagePlaceHolder:hover::after {
+  opacity: 1;
+}
+
+#userProfilePage .readOnlyContent > div:not(.imagePlaceHolder) {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 220px;
+  text-align: left;
+}
+
+#userProfilePage .username {
+  flex-basis: 100%;
+  margin: 0 0 0.4rem;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#userProfilePage .readOnlyContent br {
+  display: none;
+}
+
+#userProfilePage #btnAddImage,
+#userProfilePage #btnDeleteImage {
+  margin: 0;
+  padding: 0.6em 1.2em;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#userProfilePage #btnAddImage {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+#userProfilePage .passwordSection {
+  max-width: none;
+}
+
+#userProfilePage .passwordSection > .detailSection {
+  margin: 0;
+  padding: 1.4rem 1.6rem 0.4rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+#userProfilePage .passwordSection > .detailSection::before {
+  content: "Mot de passe";
+  display: block;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#userProfilePage .passwordSection .detailSection > br {
+  display: none;
+}
+
+#userProfilePage .updatePasswordForm .button-cancel {
+  width: fit-content;
+  margin: 0.4rem 0 1.5rem;
+}
+
+/* --- Connexion rapide --- */
+#quickConnectPreferencesPage form > .verticalSection > div:not([class]) {
+  margin-bottom: 1.2rem;
+  color: var(--nf-text-dim);
+  line-height: 1.5;
+}
+
+#quickConnectPreferencesPage .button-submit {
+  width: fit-content;
+  min-width: 13em;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0.8em 2em;
+}
+
+#quickConnectPreferencesPage #txtQuickConnectCode {
+  max-width: 14em;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  .userPreferencesPage form > .verticalSection:not(.hide),
+  .userPreferencesPage form > .qualitySections > .verticalSection:not(.hide),
+  .userPreferencesPage form > .checkboxContainer,
+  .userPreferencesPage form > .MuiStack-root > .MuiStack-root,
+  #userProfilePage .readOnlyContent,
+  #userProfilePage .passwordSection > .detailSection {
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+  }
+
+  .userPreferencesPage form > .btnSave,
+  .userPreferencesPage form > .MuiStack-root > .MuiButton-root,
+  .userPreferencesPage .updatePasswordForm .button-submit {
+    width: 100%;
+  }
+
+  #userProfilePage .imagePlaceHolder {
+    width: 96px;
+    height: 96px;
+  }
+
+  #userProfilePage .username {
+    font-size: 1.5rem;
+  }
+}

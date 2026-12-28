@@ -1,6 +1,5 @@
 /* ==========================================================================
-   jellyflix-plus.js : bouton « Surprends-moi », pastilles qualité,
-   panneau de réglages ⚙
+   « Surprends-moi » et pastilles qualité (Jellyflix Interface)
    ========================================================================== */
 
 /* --- Bouton « Surprends-moi » (#nf-rand) dans la barre du haut --- */
@@ -51,34 +50,16 @@ body.nf-video #nf-rand {
   font-weight: 500;
 }
 
-/* --- Panneau ⚙ et son bouton flottant : marges de sécurité --- */
-html #nf-fab {
-  right: calc(18px + env(safe-area-inset-right, 0px));
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-}
-
-html #nf-panel {
-  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-}
-
 /* --- Petits écrans --- */
 @media (max-width: 600px) {
-  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  /* « Surprends-moi » reste disponible dans la page Réglages (carte « Raccourcis ») */
   html #nf-rand {
     display: none !important;
-  }
-
-  html #nf-panel {
-    right: 12px;
-    left: 12px;
-    width: auto;
-    max-height: 70vh;
   }
 }
 
 /* --- Tactile --- */
 @media (hover: none) {
-  html #nf-fab:hover,
   html .nfp-btn:hover:not(:active) {
     transform: none !important;
   }

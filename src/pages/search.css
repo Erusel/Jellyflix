@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Recherche : suggestions en pastilles, alignées à gauche comme les rangées
+   (les résultats reprennent le style des rangées et des cartes)
+   ========================================================================== */
+
+#searchPage .searchSuggestions {
+  margin-top: 1.2rem;
+  padding: 0 var(--nf-gutter);
+  text-align: left;
+}
+
+#searchPage .searchSuggestions > div:first-child {
+  display: block;
+  text-align: left;
+}
+
+#searchPage .searchSuggestions .sectionTitle {
+  margin: 0 0 1rem !important;
+  text-align: left;
+  padding: 0 !important;
+  color: var(--nf-text-dim);
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+#searchPage .searchSuggestionsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 1100px;
+  padding: 0 !important;
+}
+
+#searchPage .searchSuggestionsList > div {
+  margin: 0;
+}
+
+#searchPage .searchSuggestionsList .button-link {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--nf-border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nf-text-soft) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+#searchPage .searchSuggestionsList .button-link:hover,
+#searchPage .searchSuggestionsList .button-link:focus-visible {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff !important;
+}
+
+/* Aucun résultat */
+#searchPage .noItemsMessage {
+  padding: 2rem var(--nf-gutter);
+  color: var(--nf-text-dim);
+  text-align: left;
+}

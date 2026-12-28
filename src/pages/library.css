@@ -56,7 +56,7 @@
   color: #fff;
 }
 
-/* --- Taille des affiches : html[data-nf-density], réglé par le panneau ⚙ --- */
+/* --- Taille des affiches : html[data-nf-density], réglé dans la page Réglages --- */
 @media (min-width: 900px) {
   html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .portraitCard,
   html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .squareCard {

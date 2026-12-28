@@ -1,17 +1,23 @@
 /* ==========================================================================
-   Barre de navigation Jellyflix (jellyflix-nav.js), mode d'affichage Legacy
+   Barre de navigation Jellyflix (Jellyflix Interface, 200-nav.js), mode d'affichage Legacy
    Logo, liens, menu « Parcourir », recherche, sous-navigation (#nf-subnav).
 
    Classes posées sur <body> par le script :
+     nf-app      toutes les pages de l'utilisateur (la barre Jellyflix y est affichée)
+     nf-standalone  pages hors connexion (choix du profil, mot de passe oublié…)
      nf-browse   pages de navigation (accueil, bibliothèques)
      nf-home     accueil
      nf-library  page d'une bibliothèque
      nf-video    lecteur vidéo ouvert
+     nf-settings pages de réglages (posée par Jellyflix Core)
+   Sur <html> : nf-own-user quand l'avatar Jellyflix remplace le bouton du compte.
    ========================================================================== */
 
 /* --- Ce que la barre Jellyflix remplace dans la barre native --- */
 body.nf-browse .skinHeader .pageTitle,
-body.nf-browse .skinHeader .pageTitleWithDefaultLogo {
+body.nf-browse .skinHeader .pageTitleWithDefaultLogo,
+body.nf-app .skinHeader .pageTitle,
+body.nf-app .skinHeader .pageTitleWithDefaultLogo {
   display: none !important;
 }
 
@@ -28,7 +34,8 @@ html:has(#nf-nav) .skinHeader .headerHomeButton {
 }
 
 body.nf-home .skinHeader .headerBackButton,
-body.nf-library .skinHeader .headerBackButton {
+body.nf-library .skinHeader .headerBackButton,
+body.nf-settings .skinHeader .headerBackButton {
   display: none !important;
 }
 
@@ -42,6 +49,12 @@ body.nf-library .skinHeader .headerBackButton {
 
 .skinHeader .headerLeft > #nf-nav {
   order: 2;
+}
+
+/* Pages hors connexion : seul le logo reste, pas de liens ni d'icônes */
+body.nf-standalone #nf-nav,
+body.nf-standalone .skinHeader .headerRight {
+  display: none !important;
 }
 
 /* --- Logo --- */
@@ -184,6 +197,132 @@ body.nf-library .skinHeader .headerBackButton {
   font-size: 1.7rem;
 }
 
+/* --- Avatar et menu du compte (barre Legacy et barre Modern) --- */
+html.nf-own-user .skinHeader .headerUserButton {
+  display: none !important;
+}
+
+.nf-user {
+  position: relative;
+  margin-left: 0.3rem;
+}
+
+.nf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nf-red) center / cover no-repeat;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: box-shadow 0.2s;
+}
+
+.nf-avatar:hover,
+.nf-user.open .nf-avatar {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.nf-umenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1002;
+  display: none;
+  min-width: 240px;
+  padding: 0.45rem;
+  border: 1px solid var(--nf-border);
+  border-radius: 8px;
+  background: var(--nf-overlay);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
+  text-align: left;
+}
+
+/* petite flèche sous l'avatar */
+.nf-umenu::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 11px;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fff;
+}
+
+.nf-user.open .nf-umenu {
+  display: block;
+}
+
+.nf-um-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.35rem;
+  padding: 0.45rem 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--nf-border-subtle);
+}
+
+.nf-um-av {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  background: var(--nf-red) center / cover no-repeat;
+  color: #fff;
+  font-weight: 700;
+}
+
+.nf-um-name {
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf-um-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--nf-text-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.nf-um-item .material-icons {
+  color: var(--nf-text-dim);
+  font-size: 1.25rem;
+}
+
+.nf-um-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.nf-um-sep {
+  height: 1px;
+  margin: 0.35rem 0.3rem;
+  background: var(--nf-border-subtle);
+}
+
 /* --- Sous-navigation des bibliothèques --- */
 #nf-subnav {
   display: flex;
@@ -318,6 +457,16 @@ body.nf-video #nf-subnav {
     min-width: 0;
     font-size: 1rem;
   }
+
+  html .nf-umenu {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    right: 3vw;
+  }
+
+  html .nf-umenu::before {
+    display: none;
+  }
 }
 
 /* --- Tactile --- */
@@ -339,6 +488,10 @@ body.nf-video #nf-subnav {
   html .nfs-chip {
     -webkit-tap-highlight-color: transparent;
   }
+
+  html .nf-avatar:hover {
+    box-shadow: none;
+  }
 }
 
 @media (pointer: coarse) {
@@ -351,5 +504,14 @@ body.nf-video #nf-subnav {
 
   html .nfs-chip {
     padding: 0.5rem 1.1rem;
+  }
+
+  html .nf-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  html .nf-um-item {
+    padding: 0.8rem 0.7rem;
   }
 }

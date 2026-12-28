@@ -1,6 +1,6 @@
 {
   "name": "jellyflix",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Thème inspiré de Netflix pour le client web de Jellyfin",
   "private": true,
   "type": "module",

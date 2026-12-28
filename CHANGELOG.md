@@ -1,5 +1,24 @@
 # Journal des modifications
 
+## 1.2.0 (2026-12-28)
+
+Les pages qui restaient dans le style de Jellyfin passent au thème. Pour en profiter pleinement, mettez aussi à jour Jellyflix Core (1.3.0) et Jellyflix Interface (1.1.0).
+
+### Nouveau
+
+- **Pages de réglages** (`pages/settings.css`) : Profil, Affichage, Accueil, Lecture, Sous-titres, Contrôles, Connexion rapide. Chaque section devient une carte, les champs sont arrondis avec un contour rouge au focus, les cases à cocher deviennent des interrupteurs, et les listes de la page Affichage (MUI) suivent le même style.
+- **Profil** : grande photo carrée (« Modifier » au survol), nom en grand, boutons blancs, mot de passe dans sa propre carte.
+- **Pages hors connexion** (`pages/login.css` refait) : « Qui regarde ? » sans le titre en double, boutons discrets à contour (« Connexion manuelle », « Connexion rapide », « Mot de passe oublié »), connexion manuelle et mot de passe oublié dans un encadré noir avec bouton rouge, choix du serveur.
+- **Recherche** (`pages/search.css`) : suggestions en pastilles alignées à gauche, au lieu d'une colonne de liens bleus centrés.
+- Barre du haut de Jellyfin 12 sur les pages de connexion : l'icône Jellyfin devient le logo texte.
+
+### Changements
+
+- Avatar et menu du compte déplacés de `modern.css` vers `navbar.css` : le même en Legacy et en Modern.
+- Le titre « Paramètres » et le menu de la barre native ne s'affichent plus sur les pages de réglages (`body.nf-app`, `body.nf-settings`).
+- Pages hors connexion : plus de liens ni d'icônes de la barre Jellyflix (`body.nf-standalone`).
+- Styles du bouton ⚙ et de son panneau retirés : ils sont remplacés par la page Réglages de Jellyflix Core.
+
 ## 1.1.0 (2026-12-28)
 
 Nettoyage en profondeur. Hormis l'écran des profils (corrigé) et quelques gris unifiés, l'affichage ne change pas.

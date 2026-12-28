@@ -1,4 +1,4 @@
-/*! Jellyflix v1.1.0 | MIT | https://github.com/Erusel/Jellyflix
+/*! Jellyflix v1.2.0 | MIT | https://github.com/Erusel/Jellyflix
     Fichier généré par build.mjs : modifiez src/, pas ce fichier. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap");
@@ -325,6 +325,21 @@ body.nf-scrolled .skinHeader.semiTransparent {
   letter-spacing: 4px;
 }
 
+/* Barre MUI de Jellyfin 12 (pages de connexion, ou « barre d'origine ») :
+   l'icône Jellyfin du lien d'accueil devient le logo texte */
+.MuiAppBar-root a[href="#/"] .MuiButton-startIcon > img[src*="icon-transparent"] {
+  display: none;
+}
+
+.MuiAppBar-root a[href="#/"] .MuiButton-startIcon:has(> img[src*="icon-transparent"])::after {
+  content: var(--nf-brand);
+  color: var(--nf-red);
+  font-family: var(--nf-font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
 /* src/components/drawer.css */
 /* ==========================================================================
    Menu latéral
@@ -551,11 +566,17 @@ body.nf-scrolled .skinHeader.semiTransparent {
 /* 3. Pages */
 /* src/pages/login.css */
 /* ==========================================================================
-   Connexion et choix du profil (« Qui regarde ? »)
+   Pages hors connexion : choix du profil (« Qui regarde ? »), connexion
+   manuelle, mot de passe oublié, choix du serveur.
+   Ce sont des .standalonePage : pas de barre Jellyflix, juste le logo.
    ========================================================================== */
 
-#loginPage {
+.standalonePage {
   background: var(--nf-bg);
+}
+
+/* --- « Qui regarde ? » --- */
+#loginPage {
   text-align: center;
 }
 
@@ -563,64 +584,265 @@ body.nf-scrolled .skinHeader.semiTransparent {
 #loginPage .visualLoginForm::before {
   content: var(--nf-profiles-title);
   display: block;
-  margin: 4vh 0 3vh;
+  margin: 2vh 0 4vh;
   color: #fff;
-  font-size: 3rem;
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
   font-weight: 500;
 }
 
-/* --- Profils : une carte par utilisateur dans #divUsers --- */
+/* « Merci de vous identifier » ferait doublon avec le titre */
+#loginPage .visualLoginForm > h1 {
+  display: none;
+}
+
+/* Une carte par profil */
 #divUsers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 2vw;
 }
 
 #divUsers .card {
   width: 10vw;
-  min-width: 110px;
-  max-width: 180px;
+  min-width: 112px;
+  max-width: 190px;
+  margin: 0;
 }
 
-#divUsers .card:hover {
-  transform: scale(1.08);
+#divUsers .card .cardBox {
+  margin: 0;
 }
 
 #divUsers .card .cardScalable,
-#divUsers .card .cardImageContainer {
-  border: 3px solid transparent;
+#divUsers .card .cardImageContainer,
+#divUsers .card .cardContent {
   border-radius: 6px;
-  transition: border-color 0.2s;
 }
 
-#divUsers .card:hover .cardImageContainer {
-  border-color: #fff;
+#divUsers .card .cardScalable {
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+  transition: outline-color 0.2s;
+}
+
+#divUsers .card:hover .cardScalable,
+#divUsers .card:focus-visible .cardScalable {
+  outline-color: #fff;
+}
+
+#divUsers .card:hover {
+  transform: none;
 }
 
 #divUsers .card .cardText {
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
   color: var(--nf-text-muted);
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
   text-align: center;
+  transition: color 0.2s;
 }
 
-#divUsers .card:hover .cardText {
+#divUsers .card:hover .cardText,
+#divUsers .card:focus-visible .cardText {
   color: #fff;
 }
 
-#loginPage .btnManual,
-#loginPage .btnForgotPassword {
-  color: var(--nf-text-muted);
+/* Boutons sous les profils : contour discret, comme « Gérer les profils » */
+#loginPage .readOnlyContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  max-width: 900px;
+  margin: 5vh auto 0 !important;
 }
 
-/* --- Connexion manuelle --- */
-#loginPage .manualLoginForm {
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 2rem;
+#loginPage .readOnlyContent > .emby-button {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0.65em 1.5em;
+  border: 1px solid var(--nf-text-muted);
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--nf-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+#loginPage .readOnlyContent > .emby-button:hover,
+#loginPage .readOnlyContent > .emby-button:focus-visible {
+  border-color: #fff;
+  color: #fff;
+}
+
+#loginPage .loginDisclaimerContainer {
+  flex-basis: 100%;
+  margin-top: 1.5rem;
+  color: var(--nf-text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- Connexion manuelle : encadré noir --- */
+.standalonePage .manualLoginForm,
+.standalonePage .forgotPasswordForm,
+.standalonePage .forgotPasswordPinForm {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 450px;
+  margin: 2vh auto 0;
+  padding: 3rem 3.5rem 2.5rem;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.75);
+  text-align: left;
+}
+
+.standalonePage .manualLoginForm > div:first-child {
+  justify-content: flex-start !important;
+  padding: 0 !important;
+}
+
+.standalonePage .manualLoginForm h1,
+.standalonePage .forgotPasswordForm h1,
+.standalonePage .forgotPasswordPinForm h1 {
+  margin: 0 0 1.6rem !important;
+  color: #fff;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  text-align: left;
+}
+
+.standalonePage .inputContainer {
+  margin-bottom: 1rem;
+}
+
+.standalonePage .inputLabel {
+  display: block;
+  margin-bottom: 0.45em;
+  color: var(--nf-text-dim) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.standalonePage .emby-input {
+  height: 50px;
+  padding: 0 1rem;
+  border: 1px solid transparent !important;
+  border-radius: 4px;
+  background: var(--nf-input-bg) !important;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.standalonePage .emby-input:focus {
+  border-color: #fff !important;
+  background: var(--nf-border-strong) !important;
+  outline: none;
+}
+
+.standalonePage .fieldDescription {
+  margin-top: 0.4em;
+  color: var(--nf-text-muted);
+  font-size: 0.84rem;
+}
+
+.standalonePage .emby-checkbox-label {
+  margin: 0.4rem 0 0;
+}
+
+.standalonePage .checkboxLabel {
+  color: var(--nf-text-dim);
+  font-size: 0.92rem;
+}
+
+/* Bouton principal rouge, bouton secondaire discret */
+.standalonePage form .button-submit,
+.standalonePage form .submit {
+  width: 100%;
+  margin: 1.6rem 0 0;
+  padding: 0.85em;
+  border-radius: 4px;
+  background: var(--nf-red) !important;
+  color: #fff !important;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.standalonePage form .button-submit:hover,
+.standalonePage form .submit:hover {
+  filter: brightness(0.9);
+}
+
+.standalonePage form .cancel,
+.standalonePage form .button-cancel {
+  width: 100%;
+  margin: 0.6rem 0 0;
+  padding: 0.75em;
+  border-radius: 4px;
+  background: transparent !important;
+  color: var(--nf-text-dim);
+  font-weight: 600;
+}
+
+.standalonePage form .cancel:hover,
+.standalonePage form .button-cancel:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff;
+}
+
+/* --- Choix du serveur --- */
+#selectServerPage .sectionTitle {
+  margin-bottom: 2rem !important;
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 3rem) !important;
+  font-weight: 500 !important;
+}
+
+#selectServerPage .servers {
+  justify-content: center;
+}
+
+#selectServerPage .btnAddServer {
+  padding: 0.65em 1.5em;
+  border: 1px solid var(--nf-text-muted);
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--nf-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#selectServerPage .btnAddServer:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  #divUsers {
+    gap: 4vw;
+  }
+
+  #divUsers .card {
+    width: 27vw;
+    min-width: 0;
+  }
+
+  .standalonePage .manualLoginForm,
+  .standalonePage .forgotPasswordForm,
+  .standalonePage .forgotPasswordPinForm {
+    padding: 2rem 1.4rem;
+    background: transparent;
+  }
+
+  #loginPage .readOnlyContent > .emby-button {
+    flex: 1 1 100%;
+  }
 }
 
 /* src/pages/details.css */
@@ -902,7 +1124,7 @@ body:has(#itemDetailPage:not(.hide)) .backdropContainer::after {
   color: #fff;
 }
 
-/* --- Taille des affiches : html[data-nf-density], réglé par le panneau ⚙ --- */
+/* --- Taille des affiches : html[data-nf-density], réglé dans la page Réglages --- */
 @media (min-width: 900px) {
   html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .portraitCard,
   html[data-nf-density="compact"] .itemsContainer.vertical-wrap > .squareCard {
@@ -1082,22 +1304,520 @@ video::cue {
   }
 }
 
+/* src/pages/settings.css */
+/* ==========================================================================
+   Pages de réglages de l'utilisateur (.userPreferencesPage)
+   Profil, Affichage, Accueil, Lecture, Sous-titres, Contrôles, Connexion rapide :
+   sections en cartes, champs arrondis, cases à cocher en interrupteurs.
+   Avec Jellyflix Core, ces pages ont en plus un menu latéral, un titre et une
+   barre « Sauvegarder » qui suit l'écran ; la page « Réglages » elle-même est
+   entièrement redessinée par le plugin.
+   ========================================================================== */
+
+.userPreferencesPage {
+  --nf-set-card: var(--nf-surface);
+  --nf-set-line: var(--nf-border-subtle);
+  --nf-set-field: var(--nf-surface-2);
+  --nf-set-field-line: var(--nf-border);
+}
+
+/* --- Sections : une carte chacune --- */
+.userPreferencesPage form > .verticalSection:not(.hide),
+.userPreferencesPage form > .qualitySections > .verticalSection:not(.hide),
+.userPreferencesPage form > .checkboxContainer,
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root,
+.userPreferencesPage .readOnlyContent > .verticalSection:not(.hide) {
+  margin: 0 0 1.1rem !important;
+  padding: 1.4rem 1.6rem 0.6rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+.userPreferencesPage form > .checkboxContainer {
+  padding-bottom: 1.2rem;
+}
+
+.userPreferencesPage .sectionTitle,
+.userPreferencesPage h2.MuiTypography-root {
+  margin: 0 0 1.2rem !important;
+  color: #fff;
+  font-family: var(--nf-font) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root > h2.MuiTypography-root {
+  margin-bottom: 0.2rem !important;
+}
+
+.userPreferencesPage h3.sectionTitle {
+  margin-top: 1.6rem !important;
+  font-size: 1rem !important;
+}
+
+/* --- Champs --- */
+.userPreferencesPage .selectContainer,
+.userPreferencesPage .inputContainer,
+.userPreferencesPage .checkboxContainer {
+  margin-bottom: 1.4em;
+}
+
+.userPreferencesPage .selectLabel,
+.userPreferencesPage .inputLabel {
+  display: block;
+  margin-bottom: 0.5em;
+  color: var(--nf-text-dim);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.userPreferencesPage .inputLabelFocused {
+  color: #fff;
+}
+
+.userPreferencesPage .emby-select-withcolor,
+.userPreferencesPage .emby-input,
+.userPreferencesPage .emby-textarea {
+  padding: 0.7em 0.95em;
+  border: 1px solid var(--nf-set-field-line) !important;
+  border-radius: 6px;
+  background: var(--nf-set-field) !important;
+  color: #fff;
+  font-size: 0.98rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.userPreferencesPage .emby-select-withcolor {
+  padding-right: 2.6em;
+}
+
+.userPreferencesPage .emby-select-withcolor:hover,
+.userPreferencesPage .emby-input:hover {
+  border-color: var(--nf-border-strong) !important;
+}
+
+.userPreferencesPage .emby-select-withcolor:focus,
+.userPreferencesPage .emby-input:focus,
+.userPreferencesPage .emby-textarea:focus {
+  border-color: var(--nf-red) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nf-red) 30%, transparent);
+  outline: none;
+}
+
+.userPreferencesPage .selectArrowContainer {
+  color: var(--nf-text-dim);
+}
+
+.userPreferencesPage .fieldDescription,
+.userPreferencesPage .MuiFormHelperText-root {
+  margin-top: 0.45em;
+  color: var(--nf-text-muted) !important;
+  font-family: var(--nf-font);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.userPreferencesPage a:not(.emby-button):not(.nf-side-a) {
+  color: var(--nf-link);
+}
+
+/* --- Cases à cocher → interrupteurs --- */
+.userPreferencesPage .emby-checkbox-label {
+  height: auto;
+  min-height: 1.7em;
+  padding-left: 3.6em;
+}
+
+.userPreferencesPage .checkboxLabel {
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.userPreferencesPage .checkboxOutline {
+  top: 50%;
+  width: 2.75em;
+  height: 1.6em;
+  overflow: visible;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nf-border-strong);
+  transform: translateY(-50%);
+  transition: background 0.2s;
+}
+
+.userPreferencesPage .emby-checkbox + span + .checkboxOutline > .checkboxIcon.checkboxIcon {
+  display: none !important;
+}
+
+.userPreferencesPage .checkboxOutline::after {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 0.2em;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+.userPreferencesPage .emby-checkbox:checked + span + .checkboxOutline {
+  background: var(--nf-red);
+}
+
+.userPreferencesPage .emby-checkbox:checked + span + .checkboxOutline::after {
+  transform: translateX(1.15em);
+}
+
+.userPreferencesPage .emby-checkbox:focus-visible + span + .checkboxOutline {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.userPreferencesPage .emby-checkbox[disabled] + span + .checkboxOutline {
+  opacity: 0.45;
+}
+
+.userPreferencesPage .checkboxFieldDescription {
+  padding-left: 3.85em;
+}
+
+/* --- Formulaires en MUI (page Affichage) --- */
+.userPreferencesPage .MuiFilledInput-root {
+  border: 1px solid var(--nf-set-field-line);
+  border-radius: 6px !important;
+  background: var(--nf-set-field) !important;
+  font-family: var(--nf-font);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.userPreferencesPage .MuiFilledInput-root::before,
+.userPreferencesPage .MuiFilledInput-root::after {
+  display: none;
+}
+
+.userPreferencesPage .MuiFilledInput-root:hover {
+  border-color: var(--nf-border-strong);
+}
+
+.userPreferencesPage .MuiFilledInput-root.Mui-focused {
+  border-color: var(--nf-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nf-red) 30%, transparent);
+}
+
+.userPreferencesPage .MuiInputLabel-root,
+.userPreferencesPage .MuiFormControlLabel-label {
+  font-family: var(--nf-font) !important;
+}
+
+.userPreferencesPage .MuiInputLabel-root {
+  color: var(--nf-text-dim) !important;
+  font-weight: 600;
+}
+
+.userPreferencesPage .MuiCheckbox-root.Mui-checked {
+  color: var(--nf-red) !important;
+}
+
+.userPreferencesPage .MuiFormControl-root {
+  margin-bottom: 0.4rem;
+}
+
+/* --- Bouton « Sauvegarder » --- */
+.userPreferencesPage form > .btnSave,
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root,
+.userPreferencesPage .updatePasswordForm .button-submit {
+  width: fit-content;
+  min-width: 13em;
+  margin: 0.4rem 0 1.5rem;
+  padding: 0.8em 2em;
+  border-radius: 4px;
+  background: #fff !important;
+  color: #000 !important;
+  font-family: var(--nf-font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root {
+  align-self: flex-start;
+}
+
+.userPreferencesPage form > .btnSave:hover,
+.userPreferencesPage form > .MuiStack-root > .MuiButton-root:hover,
+.userPreferencesPage .updatePasswordForm .button-submit:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* --- Profil : photo, nom, mot de passe --- */
+#userProfilePage .readOnlyContent {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0 0 1.1rem;
+  padding: 1.6rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+#userProfilePage .imagePlaceHolder {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--nf-surface-2);
+}
+
+#userProfilePage #image {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 8px;
+  background-color: var(--nf-surface-2);
+  background-position: center !important;
+  background-size: cover !important;
+  cursor: pointer;
+}
+
+/* « Modifier » au survol de la photo */
+#userProfilePage .imagePlaceHolder::after {
+  content: "edit";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-family: "Material Icons";
+  font-size: 2rem;
+  font-feature-settings: "liga";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#userProfilePage .imagePlaceHolder:hover::after {
+  opacity: 1;
+}
+
+#userProfilePage .readOnlyContent > div:not(.imagePlaceHolder) {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 220px;
+  text-align: left;
+}
+
+#userProfilePage .username {
+  flex-basis: 100%;
+  margin: 0 0 0.4rem;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#userProfilePage .readOnlyContent br {
+  display: none;
+}
+
+#userProfilePage #btnAddImage,
+#userProfilePage #btnDeleteImage {
+  margin: 0;
+  padding: 0.6em 1.2em;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#userProfilePage #btnAddImage {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+#userProfilePage .passwordSection {
+  max-width: none;
+}
+
+#userProfilePage .passwordSection > .detailSection {
+  margin: 0;
+  padding: 1.4rem 1.6rem 0.4rem;
+  border: 1px solid var(--nf-set-line);
+  border-radius: 10px;
+  background: var(--nf-set-card);
+}
+
+#userProfilePage .passwordSection > .detailSection::before {
+  content: "Mot de passe";
+  display: block;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#userProfilePage .passwordSection .detailSection > br {
+  display: none;
+}
+
+#userProfilePage .updatePasswordForm .button-cancel {
+  width: fit-content;
+  margin: 0.4rem 0 1.5rem;
+}
+
+/* --- Connexion rapide --- */
+#quickConnectPreferencesPage form > .verticalSection > div:not([class]) {
+  margin-bottom: 1.2rem;
+  color: var(--nf-text-dim);
+  line-height: 1.5;
+}
+
+#quickConnectPreferencesPage .button-submit {
+  width: fit-content;
+  min-width: 13em;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0.8em 2em;
+}
+
+#quickConnectPreferencesPage #txtQuickConnectCode {
+  max-width: 14em;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* --- Petits écrans --- */
+@media (max-width: 600px) {
+  .userPreferencesPage form > .verticalSection:not(.hide),
+  .userPreferencesPage form > .qualitySections > .verticalSection:not(.hide),
+  .userPreferencesPage form > .checkboxContainer,
+  .userPreferencesPage form > .MuiStack-root > .MuiStack-root,
+  #userProfilePage .readOnlyContent,
+  #userProfilePage .passwordSection > .detailSection {
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+  }
+
+  .userPreferencesPage form > .btnSave,
+  .userPreferencesPage form > .MuiStack-root > .MuiButton-root,
+  .userPreferencesPage .updatePasswordForm .button-submit {
+    width: 100%;
+  }
+
+  #userProfilePage .imagePlaceHolder {
+    width: 96px;
+    height: 96px;
+  }
+
+  #userProfilePage .username {
+    font-size: 1.5rem;
+  }
+}
+
+/* src/pages/search.css */
+/* ==========================================================================
+   Recherche : suggestions en pastilles, alignées à gauche comme les rangées
+   (les résultats reprennent le style des rangées et des cartes)
+   ========================================================================== */
+
+#searchPage .searchSuggestions {
+  margin-top: 1.2rem;
+  padding: 0 var(--nf-gutter);
+  text-align: left;
+}
+
+#searchPage .searchSuggestions > div:first-child {
+  display: block;
+  text-align: left;
+}
+
+#searchPage .searchSuggestions .sectionTitle {
+  margin: 0 0 1rem !important;
+  text-align: left;
+  padding: 0 !important;
+  color: var(--nf-text-dim);
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+#searchPage .searchSuggestionsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 1100px;
+  padding: 0 !important;
+}
+
+#searchPage .searchSuggestionsList > div {
+  margin: 0;
+}
+
+#searchPage .searchSuggestionsList .button-link {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--nf-border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nf-text-soft) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+#searchPage .searchSuggestionsList .button-link:hover,
+#searchPage .searchSuggestionsList .button-link:focus-visible {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff !important;
+}
+
+/* Aucun résultat */
+#searchPage .noItemsMessage {
+  padding: 2rem var(--nf-gutter);
+  color: var(--nf-text-dim);
+  text-align: left;
+}
+
 /* 4. Éléments créés par les scripts Jellyflix (sans les scripts, ces règles ne s'appliquent à rien) */
 /* src/addons/navbar.css */
 /* ==========================================================================
-   Barre de navigation Jellyflix (jellyflix-nav.js), mode d'affichage Legacy
+   Barre de navigation Jellyflix (Jellyflix Interface, 200-nav.js), mode d'affichage Legacy
    Logo, liens, menu « Parcourir », recherche, sous-navigation (#nf-subnav).
 
    Classes posées sur <body> par le script :
+     nf-app      toutes les pages de l'utilisateur (la barre Jellyflix y est affichée)
+     nf-standalone  pages hors connexion (choix du profil, mot de passe oublié…)
      nf-browse   pages de navigation (accueil, bibliothèques)
      nf-home     accueil
      nf-library  page d'une bibliothèque
      nf-video    lecteur vidéo ouvert
+     nf-settings pages de réglages (posée par Jellyflix Core)
+   Sur <html> : nf-own-user quand l'avatar Jellyflix remplace le bouton du compte.
    ========================================================================== */
 
 /* --- Ce que la barre Jellyflix remplace dans la barre native --- */
 body.nf-browse .skinHeader .pageTitle,
-body.nf-browse .skinHeader .pageTitleWithDefaultLogo {
+body.nf-browse .skinHeader .pageTitleWithDefaultLogo,
+body.nf-app .skinHeader .pageTitle,
+body.nf-app .skinHeader .pageTitleWithDefaultLogo {
   display: none !important;
 }
 
@@ -1114,7 +1834,8 @@ html:has(#nf-nav) .skinHeader .headerHomeButton {
 }
 
 body.nf-home .skinHeader .headerBackButton,
-body.nf-library .skinHeader .headerBackButton {
+body.nf-library .skinHeader .headerBackButton,
+body.nf-settings .skinHeader .headerBackButton {
   display: none !important;
 }
 
@@ -1128,6 +1849,12 @@ body.nf-library .skinHeader .headerBackButton {
 
 .skinHeader .headerLeft > #nf-nav {
   order: 2;
+}
+
+/* Pages hors connexion : seul le logo reste, pas de liens ni d'icônes */
+body.nf-standalone #nf-nav,
+body.nf-standalone .skinHeader .headerRight {
+  display: none !important;
 }
 
 /* --- Logo --- */
@@ -1270,6 +1997,132 @@ body.nf-library .skinHeader .headerBackButton {
   font-size: 1.7rem;
 }
 
+/* --- Avatar et menu du compte (barre Legacy et barre Modern) --- */
+html.nf-own-user .skinHeader .headerUserButton {
+  display: none !important;
+}
+
+.nf-user {
+  position: relative;
+  margin-left: 0.3rem;
+}
+
+.nf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nf-red) center / cover no-repeat;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: box-shadow 0.2s;
+}
+
+.nf-avatar:hover,
+.nf-user.open .nf-avatar {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.nf-umenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1002;
+  display: none;
+  min-width: 240px;
+  padding: 0.45rem;
+  border: 1px solid var(--nf-border);
+  border-radius: 8px;
+  background: var(--nf-overlay);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
+  text-align: left;
+}
+
+/* petite flèche sous l'avatar */
+.nf-umenu::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 11px;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fff;
+}
+
+.nf-user.open .nf-umenu {
+  display: block;
+}
+
+.nf-um-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.35rem;
+  padding: 0.45rem 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--nf-border-subtle);
+}
+
+.nf-um-av {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  background: var(--nf-red) center / cover no-repeat;
+  color: #fff;
+  font-weight: 700;
+}
+
+.nf-um-name {
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf-um-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--nf-text-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.nf-um-item .material-icons {
+  color: var(--nf-text-dim);
+  font-size: 1.25rem;
+}
+
+.nf-um-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.nf-um-sep {
+  height: 1px;
+  margin: 0.35rem 0.3rem;
+  background: var(--nf-border-subtle);
+}
+
 /* --- Sous-navigation des bibliothèques --- */
 #nf-subnav {
   display: flex;
@@ -1404,6 +2257,16 @@ body.nf-video #nf-subnav {
     min-width: 0;
     font-size: 1rem;
   }
+
+  html .nf-umenu {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 62px);
+    right: 3vw;
+  }
+
+  html .nf-umenu::before {
+    display: none;
+  }
 }
 
 /* --- Tactile --- */
@@ -1425,6 +2288,10 @@ body.nf-video #nf-subnav {
   html .nfs-chip {
     -webkit-tap-highlight-color: transparent;
   }
+
+  html .nf-avatar:hover {
+    box-shadow: none;
+  }
 }
 
 @media (pointer: coarse) {
@@ -1437,6 +2304,15 @@ body.nf-video #nf-subnav {
 
   html .nfs-chip {
     padding: 0.5rem 1.1rem;
+  }
+
+  html .nf-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  html .nf-um-item {
+    padding: 0.8rem 0.7rem;
   }
 }
 
@@ -2043,7 +2919,7 @@ html.nf-modern body.nf-mhome-on.nf-scrolled .MuiAppBar-root {
 }
 
 /* --- Barre Jellyflix (jellyflix-nav.js) à la place de la barre MUI ---
-   Réglage « Barre Jellyflix (mode Modern) » dans le panneau ⚙ ou le menu du compte. */
+   Réglage « Barre Jellyflix (mode Modern) » dans la page Réglages ou le menu du compte. */
 html.nf-modern-nav:not(.nf-native-bar) .MuiAppBar-root,
 html.nf-modern-nav:not(.nf-native-bar) .MuiDrawer-docked {
   display: none !important;
@@ -2105,70 +2981,6 @@ html.nf-native-bar #nf-top {
   font-size: 1.6rem;
 }
 
-/* --- Avatar et menu du compte --- */
-.nf-user {
-  position: relative;
-  margin-left: 0.3rem;
-}
-
-.nf-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--nf-red) center / cover no-repeat;
-  color: #fff;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-}
-
-.nf-umenu {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  display: none;
-  min-width: 230px;
-  padding: 0.5rem;
-  border: 1px solid var(--nf-border);
-  border-radius: 8px;
-  background: var(--nf-overlay);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8);
-}
-
-.nf-user.open .nf-umenu {
-  display: block;
-}
-
-.nf-um-name {
-  margin-bottom: 0.3rem;
-  padding: 0.5rem 0.7rem;
-  border-bottom: 1px solid var(--nf-border-subtle);
-  color: var(--nf-text-dim);
-  font-size: 0.85rem;
-}
-
-.nf-um-item {
-  display: block;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--nf-text-soft);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.92rem;
-  text-align: left;
-}
-
-.nf-um-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
 /* --- Bouton flottant « Retour » --- */
 #nf-back {
   position: fixed;
@@ -2210,7 +3022,7 @@ html #nf-back {
     padding: env(safe-area-inset-top, 0px) 4% 0;
   }
 
-  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  /* « Surprends-moi » reste disponible dans la page Réglages */
   html #nf-rand-top {
     display: none !important;
   }
@@ -2219,22 +3031,12 @@ html #nf-back {
     gap: 0.1rem;
   }
 
-  html .nf-umenu {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 62px);
-    right: 3vw;
-  }
 }
 
 /* --- Tactile --- */
 @media (hover: none) {
-  html .nf-dice:hover .material-icons,
-  html .nf-avatar:hover:not(:active) {
+  html .nf-dice:hover .material-icons {
     transform: none !important;
-  }
-
-  html .nf-avatar:hover {
-    box-shadow: none;
   }
 
   html .nf-dice:hover {
@@ -2249,21 +3051,11 @@ html #nf-back {
     min-width: 44px;
     min-height: 44px;
   }
-
-  html .nf-avatar {
-    width: 36px;
-    height: 36px;
-  }
-
-  html .nf-um-item {
-    padding: 0.8rem 0.8rem;
-  }
 }
 
 /* src/addons/plus.css */
 /* ==========================================================================
-   jellyflix-plus.js : bouton « Surprends-moi », pastilles qualité,
-   panneau de réglages ⚙
+   « Surprends-moi » et pastilles qualité (Jellyflix Interface)
    ========================================================================== */
 
 /* --- Bouton « Surprends-moi » (#nf-rand) dans la barre du haut --- */
@@ -2314,34 +3106,16 @@ body.nf-video #nf-rand {
   font-weight: 500;
 }
 
-/* --- Panneau ⚙ et son bouton flottant : marges de sécurité --- */
-html #nf-fab {
-  right: calc(18px + env(safe-area-inset-right, 0px));
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-}
-
-html #nf-panel {
-  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-}
-
 /* --- Petits écrans --- */
 @media (max-width: 600px) {
-  /* « Surprends-moi » reste disponible dans le panneau ⚙ */
+  /* « Surprends-moi » reste disponible dans la page Réglages (carte « Raccourcis ») */
   html #nf-rand {
     display: none !important;
-  }
-
-  html #nf-panel {
-    right: 12px;
-    left: 12px;
-    width: auto;
-    max-height: 70vh;
   }
 }
 
 /* --- Tactile --- */
 @media (hover: none) {
-  html #nf-fab:hover,
   html .nfp-btn:hover:not(:active) {
     transform: none !important;
   }

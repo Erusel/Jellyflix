@@ -14,7 +14,7 @@ Dans Jellyfin : **Tableau de bord → Général → CSS personnalisé**, collez 
 
 Enregistrez, puis rechargez la page (Ctrl + F5).
 
-- **Version figée** (ne change plus) : remplacez `@main` par un numéro de version, par exemple `@v1.1.0`.
+- **Version figée** (ne change plus) : remplacez `@main` par un numéro de version, par exemple `@v1.2.0`.
 - **Pour un seul utilisateur** plutôt que tout le serveur : **Réglages → Affichage → CSS personnalisé**.
 - **Mode d'affichage conseillé** : Desktop (Legacy) (Réglages → Affichage). Le mode « Modern » est pris en charge au mieux.
 
@@ -84,15 +84,17 @@ src/
 │   ├── lists.css          listes (épisodes…), flèches des rangées
 │   └── dialogs.css        fenêtres et menus contextuels
 ├── pages/
-│   ├── login.css          connexion, « Qui regarde ? »
+│   ├── login.css          « Qui regarde ? », connexion, mot de passe oublié, choix du serveur
 │   ├── details.css        page de détails
 │   ├── library.css        bibliothèques, lettres, barre d'outils, taille des affiches
-│   └── player.css         lecteur vidéo, sous-titres
+│   ├── player.css         lecteur vidéo, sous-titres
+│   ├── settings.css       pages de réglages : cartes, champs, interrupteurs, profil
+│   └── search.css         recherche : suggestions
 └── addons/                éléments créés par les scripts Jellyflix
-    ├── navbar.css         barre Jellyflix : logo, liens, recherche, sous-navigation
+    ├── navbar.css         barre Jellyflix : logo, liens, recherche, avatar et menu du compte
     ├── browse.css         pages Films / Séries : rangées, grille
     ├── modern.css         mode d'affichage Modern
-    ├── plus.css           « Surprends-moi », pastilles qualité, panneau ⚙
+    ├── plus.css           « Surprends-moi », pastilles qualité
     ├── home.css           bandeau d'accueil et Top 10 (mobile)
     ├── modal.css          fiche en fenêtre (mobile)
     └── notifications.css  cloche et notifications (mobile)
@@ -133,6 +135,11 @@ Le CSS réagit à ces classes ; elles sont la base de la future version en plugi
 | Classe ou attribut | Élément | Signification |
 | --- | --- | --- |
 | `nf-scrolled` | `body` | la page a défilé : la barre du haut devient opaque |
+| `nf-app` | `body` | page de l'utilisateur (hors connexion, lecteur et administration) : la barre Jellyflix y est affichée |
+| `nf-standalone` | `body` | page hors connexion (« Qui regarde ? », mot de passe oublié…) : seul le logo reste |
+| `nf-settings` | `body` | page de réglages (posée par Jellyflix Core) |
+| `nf-own-user` | `html` | l'avatar Jellyflix remplace le bouton du compte de Jellyfin |
+| `nf-lock` | `html` | une fenêtre plein écran est ouverte : la page derrière ne défile plus |
 | `nf-browse` | `body` | page de navigation : la barre Jellyflix remplace le titre et les onglets natifs |
 | `nf-home`, `nf-library` | `body` | accueil, page d'une bibliothèque |
 | `nf-video` | `body` | lecteur vidéo ouvert |

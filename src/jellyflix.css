@@ -30,6 +30,8 @@
 @import "pages/details.css";
 @import "pages/library.css";
 @import "pages/player.css";
+@import "pages/settings.css";
+@import "pages/search.css";
 
 /* 4. Éléments créés par les scripts Jellyflix (sans les scripts, ces règles ne s'appliquent à rien) */
 @import "addons/navbar.css";
