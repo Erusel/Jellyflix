@@ -18,6 +18,18 @@ Enregistrez, puis rechargez la page (Ctrl + F5).
 - **Pour un seul utilisateur** plutôt que tout le serveur : **Réglages → Affichage → CSS personnalisé**.
 - **Mode d'affichage conseillé** : Desktop (Legacy) (Réglages → Affichage). Le mode « Modern » est pris en charge au mieux.
 
+## Plugins Jellyflix
+
+Le thème habille Jellyfin tout seul. Pour aller plus loin (bandeau d'accueil avec bandes-annonces, Top 10, fiche en fenêtre, nouvelle barre de navigation, lecteur, intro animée, planning des séances…), installez les plugins Jellyflix depuis le catalogue :
+
+*Tableau de bord → Extensions → Dépôts* → ajouter
+
+```
+https://raw.githubusercontent.com/Erusel/Jellyflix-Repository/main/manifest.json
+```
+
+puis installer **Jellyflix Core** et les modules voulus. La liste complète est sur [Jellyflix-Repository](https://github.com/Erusel/Jellyflix-Repository).
+
 ## Personnaliser
 
 Les couleurs, polices, marges et textes sont des variables CSS. Redéclarez celles que vous voulez changer **sous** l'`@import` :
@@ -89,7 +101,7 @@ dist/
 └── jellyflix.min.css      la même chose minifiée : c'est le fichier à importer
 ```
 
-Les fichiers de `addons/` stylent les éléments ajoutés par les scripts JavaScript Jellyflix. Sans ces scripts, leurs règles ne s'appliquent à rien et le thème fonctionne seul.
+Les fichiers de `addons/` stylent les éléments ajoutés par les [plugins Jellyflix](https://github.com/Erusel/Jellyflix-Repository). Sans ces plugins, leurs règles ne s'appliquent à rien et le thème fonctionne seul.
 
 ## Développer
 
